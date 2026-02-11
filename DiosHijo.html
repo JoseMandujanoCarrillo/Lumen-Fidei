@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christos DB | Sistema de Estudio Católico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Palette: 'Ecclesiastical Crimson & Marble' */
+        :root {
+            --primary: #7f1d1d; /* red-900 */
+            --secondary: #b45309; /* amber-700 */
+            --bg-sidebar: #1c1917; /* stone-900 */
+            --bg-main: #f5f5f4; /* stone-100 */
+        }
+
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); }
+        h1, h2, h3, .serif-font { font-family: 'Cinzel', serif; }
+
+        /* Custom scrollbar for data tables */
+        .scroller::-webkit-scrollbar { width: 8px; height: 8px; }
+        .scroller::-webkit-scrollbar-track { background: #e7e5e4; }
+        .scroller::-webkit-scrollbar-thumb { background: #a8a29e; border-radius: 4px; }
+        .scroller::-webkit-scrollbar-thumb:hover { background: #78716c; }
+
+        .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+
+        /* Tab Active States */
+        .nav-item.active { background-color: rgba(255, 255, 255, 0.1); border-left: 4px solid var(--secondary); color: #fff; }
+        .nav-item { border-left: 4px solid transparent; }
+    </style>
+    <!-- Application Plan:
+         A robust SPA acting as a local database for a Catechist.
+         Features specific to user request:
+         - Apostles Module: Cards with attributes, death, and feast.
+         - Miracles Module: Searchable Data Table with Type filtering.
+         - Resurrection Module: Interactive Timeline of appearances.
+         - Parables Module: List of key teachings.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="h-screen flex overflow-hidden text-stone-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-stone-900 text-stone-400 flex flex-col flex-shrink-0 z-20">
+        <div class="p-6 border-b border-stone-800 flex items-center gap-3">
+            <div class="w-10 h-10 bg-red-900 text-white rounded-full flex items-center justify-center font-bold text-xl serif-font">☧</div>
+            <div>
+                <h1 class="text-white font-bold text-lg leading-none">CHRISTOS</h1>
+                <span class="text-xs text-stone-500 uppercase tracking-widest">Database v3.0</span>
+            </div>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+            <button onclick="loadView('dashboard')" class="nav-item w-full text-left px-6 py-3 hover:bg-stone-800 hover:text-white transition flex items-center gap-3" id="nav-dashboard">
+                <span>📊</span> Dashboard
+            </button>
+            <button onclick="loadView('apostles')" class="nav-item w-full text-left px-6 py-3 hover:bg-stone-800 hover:text-white transition flex items-center gap-3" id="nav-apostles">
+                <span>👥</span> Los 12 Apóstoles
+            </button>
+            <button onclick="loadView('miracles')" class="nav-item w-full text-left px-6 py-3 hover:bg-stone-800 hover:text-white transition flex items-center gap-3" id="nav-miracles">
+                <span>⚡</span> Milagros (DB)
+            </button>
+            <button onclick="loadView('resurrection')" class="nav-item w-full text-left px-6 py-3 hover:bg-stone-800 hover:text-white transition flex items-center gap-3" id="nav-resurrection">
+                <span>☀️</span> La Resurrección
+            </button>
+            <button onclick="loadView('parables')" class="nav-item w-full text-left px-6 py-3 hover:bg-stone-800 hover:text-white transition flex items-center gap-3" id="nav-parables">
+                <span>🌾</span> Parábolas
+            </button>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full relative overflow-hidden">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-stone-200 flex items-center justify-between px-8 shadow-sm z-10">
+            <h2 id="page-title" class="text-xl font-bold text-stone-800 serif-font">Panel de Control</h2>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-stone-500 bg-stone-100 px-3 py-1 rounded-full border border-stone-200">Ciclo Litúrgico: Ordinario</span>
+            </div>
+        </header>
+
+        <!-- Viewport -->
+        <div id="app-container" class="flex-1 overflow-y-auto p-6 md:p-8 scroller bg-stone-50">
+            <!-- Content injected via JS -->
+        </div>
+    </main>
+
+    <script>
+        // --- DATA WAREHOUSE (The "Backend") ---
+
+        const apostlesDB = [
+            { id: 1, name: "Pedro (Simón)", role: "Primer Papa / Roca", symbol: "🔑 Llaves", death: "Crucificado invertido (Roma)", note: "Líder de los 12. Negó a Jesús 3 veces, confesó su amor 3 veces." },
+            { id: 2, name: "Andrés", role: "Protocletos (Primer llamado)", symbol: "❌ Cruz en X", death: "Crucificado en X (Patras)", note: "Hermano de Pedro. Llevó a Pedro ante Jesús." },
+            { id: 3, name: "Santiago el Mayor", role: "Hijo del Trueno", symbol: "🐚 Concha / Espada", death: "Decapitado (Jerusalén)", note: "Primero en ser martirizado. Parte del círculo íntimo (con Pedro y Juan)." },
+            { id: 4, name: "Juan", role: "El Discípulo Amado", symbol: "🦅 Águila / Cáliz", death: "Muerte natural (Éfeso)", note: "Autor del 4to Evangelio y Apocalipsis. Único al pie de la cruz. Cuidó de María." },
+            { id: 5, name: "Felipe", role: "Evangelizador", symbol: "🍞 Canasta / Cruz", death: "Crucificado (Hierápolis)", note: "Preguntó a Jesús: 'Muéstranos al Padre'. Presente en la multiplicación de los panes." },
+            { id: 6, name: "Bartolomé (Natanael)", role: "Testigo sin engaño", symbol: "🔪 Cuchillo", death: "Desollado vivo", note: "Jesús dijo de él: 'Un israelita en quien no hay engaño'." },
+            { id: 7, name: "Tomás", role: "El Mellizo (Dídimo)", symbol: "📐 Escuadra / Lanza", death: "Alanceado (India)", note: "Dudó de la resurrección hasta tocar las llagas. Confesión: '¡Señor mío y Dios mío!'." },
+            { id: 8, name: "Mateo (Leví)", role: "Evangelista / Recaudador", symbol: "💰 Bolsa / Ángel", death: "Espada (Etiopía)", note: "Dejó su puesto de impuestos para seguir a Jesús. Escribió para judíos." },
+            { id: 9, name: "Santiago el Menor", role: "Obispo de Jerusalén", symbol: "🪵 Maza deatanero", death: "Apaleado/Lapidado", note: "Autor de la carta de Santiago. Pariente de Jesús ('hermano')." },
+            { id: 10, name: "Judas Tadeo", role: "Patrón de imposibles", symbol: "🪓 Hacha / Medallón", death: "Hacha/Garrote (Persia)", note: "Preguntó en la Última Cena sobre la manifestación de Jesús." },
+            { id: 11, name: "Simón el Zelote", role: "El Celoso", symbol: "🪚 Sierra", death: "Aserrado por la mitad", note: "Pertenecía al grupo nacionalista de los Zelotes antes de seguir a Cristo." },
+            { id: 12, name: "Judas Iscariote", role: "El Traidor", symbol: "💰 30 Monedas", death: "Suicidio", note: "Entregó a Jesús. Fue reemplazado por Matías." },
+            { id: 13, name: "Matías", role: "El Sucesor", symbol: "🪓 Hacha", death: "Decapitado", note: "Elegido por sorteo (Hechos 1) para restaurar el número 12 tras Judas." },
+            { id: 14, name: "Pablo (Saulo)", role: "Apóstol de los Gentiles", symbol: "⚔️ Espada / Libro", death: "Decapitado (Roma)", note: "Llamado directamente por Cristo resucitado. Autor de las cartas paulinas." }
+        ];
+
+        const miraclesDB = [
+            { name: "Bodas de Caná", type: "Naturaleza", ref: "Juan 2:1-11", desc: "Convierte agua en vino. Primer signo." },
+            { name: "Curación del hijo del funcionario", type: "Curación", ref: "Juan 4:46-54", desc: "Curación a distancia por la palabra." },
+            { name: "Pesca milagrosa", type: "Naturaleza", ref: "Lucas 5:1-11", desc: "Abundancia tras obedecer a Jesús." },
+            { name: "Endemoniado en la sinagoga", type: "Exorcismo", ref: "Marcos 1:21-28", desc: "Autoridad sobre espíritus impuros." },
+            { name: "Suegra de Pedro", type: "Curación", ref: "Mateo 8:14-15", desc: "Fiebre desaparece instantáneamente." },
+            { name: "El leproso", type: "Curación", ref: "Marcos 1:40-45", desc: "Jesús lo toca (rompiendo tabú) y sana." },
+            { name: "El paralítico de Cafarnaúm", type: "Curación", ref: "Marcos 2:1-12", desc: "Perdón de pecados primero, luego sana." },
+            { name: "Hombre de la mano seca", type: "Curación", ref: "Mateo 12:9-13", desc: "Sana en sábado, desafiando legalismo." },
+            { name: "Resurrección hijo viuda Naín", type: "Resurrección", ref: "Lucas 7:11-17", desc: "Compasión ante la muerte joven." },
+            { name: "Tempestad calmada", type: "Naturaleza", ref: "Marcos 4:35-41", desc: "Dominio sobre el caos y el clima." },
+            { name: "Endemoniado gadareno (Legión)", type: "Exorcismo", ref: "Marcos 5:1-20", desc: "Espíritus enviados a los cerdos." },
+            { name: "Hija de Jairo / Mujer flujo sangre", type: "Resurrección/Curación", ref: "Marcos 5:21-43", desc: "Fe de la mujer y poder sobre la muerte." },
+            { name: "Multiplicación de los panes (5000)", type: "Naturaleza", ref: "Todos los Evangelios", desc: "Prefiguración eucarística masiva." },
+            { name: "Caminar sobre las aguas", type: "Naturaleza", ref: "Mateo 14:22-33", desc: "Revelación divina 'Yo Soy'." },
+            { name: "Hija de la Cananea", type: "Exorcismo", ref: "Mateo 15:21-28", desc: "Fe fuera de Israel." },
+            { name: "Sordomudo de Decápolis", type: "Curación", ref: "Marcos 7:31-37", desc: "'Effetá' (Ábrete)." },
+            { name: "Ciego de Betsaida", type: "Curación", ref: "Marcos 8:22-26", desc: "Curación gradual." },
+            { name: "Transfiguración", type: "Teofanía", ref: "Mateo 17:1-8", desc: "Revelación de gloria antes de la Pasión." },
+            { name: "Ciego de nacimiento", type: "Curación", ref: "Juan 9:1-41", desc: "Luz del mundo vs ceguera espiritual." },
+            { name: "Resurrección de Lázaro", type: "Resurrección", ref: "Juan 11:1-44", desc: "Victoria definitiva sobre la muerte." },
+            { name: "Higuera estéril", type: "Naturaleza", ref: "Mateo 21:18-22", desc: "Juicio sobre la falta de frutos." },
+            { name: "Oreja de Malco", type: "Curación", ref: "Lucas 22:50-51", desc: "Misericordia incluso durante el arresto." },
+            { name: "Segunda pesca milagrosa", type: "Naturaleza", ref: "Juan 21:1-14", desc: "Tras la resurrección (153 peces)." }
+        ];
+
+        const appearancesDB = [
+            { id: 1, to: "María Magdalena", place: "Sepulcro", desc: "La primera testigo. 'Noli me tangere'. Apóstol de los apóstoles.", icon: "🌺" },
+            { id: 2, to: "Las Santas Mujeres", place: "Camino", desc: "María de Santiago y Juana. Jesús las saluda: 'Alegraos'.", icon: "👣" },
+            { id: 3, to: "Pedro (Cefas)", place: "Desconocido", desc: "Mencionado por Pablo (1 Cor 15) y Lucas. Reconciliación privada.", icon: "🔑" },
+            { id: 4, to: "Discípulos de Emaús", place: "Camino a Emaús", desc: "Lo reconocen al 'partir el pan' (Eucaristía). Explicación de las Escrituras.", icon: "🍞" },
+            { id: 5, to: "Los Apóstoles (sin Tomás)", place: "Cenáculo", desc: "Atraviesa muros. Les da el Espíritu Santo y poder de perdonar pecados.", icon: "💨" },
+            { id: 6, to: "Los Apóstoles (con Tomás)", place: "Cenáculo (8 días después)", desc: "Invita a Tomás a tocar sus llagas. Confirmación física.", icon: "point_up" },
+            { id: 7, to: "7 Discípulos en el Lago", place: "Mar de Galilea", desc: "Desayuno en la playa. Triple confesión de amor de Pedro ('Apacienta mis ovejas').", icon: "🐟" },
+            { id: 8, to: "500 Hermanos", place: "Galilea (Monte)", desc: "Gran comisión: 'Id y haced discípulos a todas las naciones'.", icon: "⛰️" },
+            { id: 9, to: "Santiago", place: "Desconocido", desc: "Mencionado en 1 Corintios 15:7.", icon: "👤" },
+            { id: 10, to: "La Ascensión", place: "Monte de los Olivos", desc: "Sube al cielo prometiendo el Espíritu Santo.", icon: "☁️" },
+            { id: 11, to: "Pablo", place: "Camino a Damasco", desc: "Aparición post-ascensión. Conversión del perseguidor.", icon: "⚡" }
+        ];
+
+        const parablesDB = [
+            { name: "El Sembrador", theme: "Reino de Dios", ref: "Mt 13", msg: "Disposiciones del corazón para recibir la Palabra." },
+            { name: "El Buen Samaritano", theme: "Prójimo", ref: "Lc 10", msg: "La caridad universal sobre la ley ritual." },
+            { name: "El Hijo Pródigo", theme: "Misericordia", ref: "Lc 15", msg: "El amor incondicional del Padre y el resentimiento del hermano mayor." },
+            { name: "El Trigo y la Cizaña", theme: "Juicio Final", ref: "Mt 13", msg: "Paciencia de Dios ante el mal hasta el fin de los tiempos." },
+            { name: "Los Talentos", theme: "Responsabilidad", ref: "Mt 25", msg: "Uso activo de los dones de Dios, no esconderlos." },
+            { name: "Las Diez Vírgenes", theme: "Vigilancia", ref: "Mt 25", msg: "Estar preparados espiritualmente para la venida del Novio." }
+        ];
+
+        // --- CONTROLLER ---
+
+        let currentView = 'dashboard';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadView('dashboard');
+        });
+
+        function loadView(viewName) {
+            currentView = viewName;
+            
+            // Update Nav UI
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${viewName}`).classList.add('active');
+
+            const container = document.getElementById('app-container');
+            const title = document.getElementById('page-title');
+
+            if (viewName === 'dashboard') {
+                title.textContent = 'Dashboard General';
+                renderDashboard(container);
+            } else if (viewName === 'apostles') {
+                title.textContent = 'Colegio Apostólico';
+                renderApostles(container);
+            } else if (viewName === 'miracles') {
+                title.textContent = 'Registro de Milagros';
+                renderMiracles(container);
+            } else if (viewName === 'resurrection') {
+                title.textContent = 'Cronología de la Resurrección';
+                renderResurrection(container);
+            } else if (viewName === 'parables') {
+                title.textContent = 'Índice de Parábolas';
+                renderParables(container);
+            }
+        }
+
+        // --- RENDERERS ---
+
+        function renderDashboard(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-red-800">
+                        <div class="text-stone-500 text-sm font-bold uppercase">Milagros Registrados</div>
+                        <div class="text-3xl font-bold text-stone-800">${miraclesDB.length}</div>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-amber-600">
+                        <div class="text-stone-500 text-sm font-bold uppercase">Apóstoles Clave</div>
+                        <div class="text-3xl font-bold text-stone-800">${apostlesDB.length}</div>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-stone-600">
+                        <div class="text-stone-500 text-sm font-bold uppercase">Apariciones Pascuales</div>
+                        <div class="text-3xl font-bold text-stone-800">${appearancesDB.length}</div>
+                    </div>
+                    <div class="bg-white p-6 rounded shadow border-l-4 border-blue-600">
+                        <div class="text-stone-500 text-sm font-bold uppercase">Naturalezas de Cristo</div>
+                        <div class="text-3xl font-bold text-stone-800">2</div>
+                        <div class="text-xs text-stone-400">Divina y Humana (Hipostática)</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Chart Section -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded shadow">
+                        <h3 class="font-bold text-stone-700 mb-4 serif-font">Distribución de Milagros por Tipo</h3>
+                        <div class="relative h-64 w-full">
+                            <canvas id="miracleChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Quick Facts -->
+                    <div class="bg-stone-800 text-stone-300 p-6 rounded shadow">
+                        <h3 class="font-bold text-white mb-4 serif-font border-b border-stone-600 pb-2">Claves Teológicas</h3>
+                        <ul class="space-y-4 text-sm">
+                            <li>
+                                <strong class="text-amber-500 block">Kerygma</strong>
+                                El anuncio central: "Cristo ha muerto, Cristo ha resucitado, Cristo vendrá de nuevo".
+                            </li>
+                            <li>
+                                <strong class="text-amber-500 block">Soteriología</strong>
+                                Jesús es el "Nuevo Adán". Donde Adán desobedeció en un jardín, Jesús obedeció en Getsemaní.
+                            </li>
+                            <li>
+                                <strong class="text-amber-500 block">Eclesiología</strong>
+                                Los 12 Apóstoles representan las 12 tribus del Nuevo Israel (La Iglesia Universal).
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            // Render Chart
+            setTimeout(() => {
+                const ctx = document.getElementById('miracleChart').getContext('2d');
+                const types = {};
+                miraclesDB.forEach(m => types[m.type] = (types[m.type] || 0) + 1);
+                
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: Object.keys(types),
+                        datasets: [{
+                            label: 'Cantidad',
+                            data: Object.values(types),
+                            backgroundColor: ['#b45309', '#15803d', '#dc2626', '#1d4ed8', '#78350f'],
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                    }
+                });
+            }, 50);
+        }
+
+        function renderApostles(container) {
+            container.innerHTML = `
+                <div class="mb-6 bg-white p-4 rounded border border-stone-200">
+                    <p class="text-sm text-stone-600">
+                        <strong class="text-red-800">Nota Catequética:</strong> El número 12 es simbólico de las 12 Tribus de Israel. Jesús fundó la Iglesia sobre estos hombres (Efesios 2:20). Nota que incluimos a Matías (sucesor) y Pablo (llamado extraordinario).
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    ${apostlesDB.map(ap => `
+                        <div class="bg-white rounded-lg shadow-sm border border-stone-200 p-6 card-hover relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl select-none">${ap.id <= 12 && ap.id !== 12 ? ap.id : '#'}</div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="text-2xl">${getApostleIcon(ap.id)}</span>
+                                <h3 class="font-bold text-lg text-stone-900 serif-font">${ap.name}</h3>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <p><span class="text-amber-700 font-semibold">Rol:</span> ${ap.role}</p>
+                                <p><span class="text-stone-500 font-semibold">Símbolo:</span> ${ap.symbol}</p>
+                                <p><span class="text-red-700 font-semibold">Martirio:</span> ${ap.death}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-stone-500 italic">
+                                "${ap.note}"
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function getApostleIcon(id) {
+            // Simple mapping for visuals
+            if (id === 1) return '🗝️'; // Peter
+            if (id === 12) return '💰'; // Judas
+            if (id === 14) return '⚔️'; // Paul
+            return '🧔';
+        }
+
+        function renderMiracles(container) {
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-4 mb-6">
+                    <input type="text" id="miracleSearch" placeholder="Buscar milagro (ej: ciego, lázaro)..." 
+                           class="flex-1 p-3 border border-stone-300 rounded shadow-sm focus:border-amber-600 focus:ring-1 focus:ring-amber-600 outline-none"
+                           oninput="filterMiracleTable()">
+                    <select id="miracleFilter" onchange="filterMiracleTable()" class="p-3 border border-stone-300 rounded shadow-sm bg-white">
+                        <option value="All">Todos los Tipos</option>
+                        <option value="Curación">Curación</option>
+                        <option value="Naturaleza">Naturaleza</option>
+                        <option value="Exorcismo">Exorcismo</option>
+                        <option value="Resurrección">Resurrección</option>
+                    </select>
+                </div>
+
+                <div class="bg-white rounded shadow overflow-hidden border border-stone-200">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-stone-100 text-stone-600 uppercase text-xs font-bold">
+                                <tr>
+                                    <th class="p-4 border-b">Milagro</th>
+                                    <th class="p-4 border-b">Tipo</th>
+                                    <th class="p-4 border-b">Cita Bíblica</th>
+                                    <th class="p-4 border-b">Significado / Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody id="miracleBody" class="text-sm text-stone-800 divide-y divide-stone-100">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="noResults" class="hidden p-8 text-center text-stone-500">No se encontraron milagros con esos criterios.</div>
+            `;
+            filterMiracleTable();
+        }
+
+        window.filterMiracleTable = function() {
+            const search = document.getElementById('miracleSearch').value.toLowerCase();
+            const type = document.getElementById('miracleFilter').value;
+            const tbody = document.getElementById('miracleBody');
+            
+            tbody.innerHTML = '';
+            
+            const filtered = miraclesDB.filter(m => {
+                const matchesSearch = m.name.toLowerCase().includes(search) || m.desc.toLowerCase().includes(search) || m.ref.toLowerCase().includes(search);
+                const matchesType = type === 'All' || m.type.includes(type);
+                return matchesSearch && matchesType;
+            });
+
+            if (filtered.length === 0) {
+                document.getElementById('noResults').classList.remove('hidden');
+            } else {
+                document.getElementById('noResults').classList.add('hidden');
+                filtered.forEach(m => {
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-stone-50 transition-colors';
+                    row.innerHTML = `
+                        <td class="p-4 font-bold text-stone-900">${m.name}</td>
+                        <td class="p-4"><span class="px-2 py-1 rounded text-xs font-bold ${getMiracleColor(m.type)}">${m.type}</span></td>
+                        <td class="p-4 text-stone-500 font-mono text-xs">${m.ref}</td>
+                        <td class="p-4 text-stone-600">${m.desc}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+        }
+
+        function getMiracleColor(type) {
+            if(type.includes('Naturaleza')) return 'bg-blue-100 text-blue-800';
+            if(type.includes('Curación')) return 'bg-green-100 text-green-800';
+            if(type.includes('Exorcismo')) return 'bg-purple-100 text-purple-800';
+            if(type.includes('Resurrección')) return 'bg-amber-100 text-amber-800';
+            return 'bg-gray-100 text-gray-800';
+        }
+
+        function renderResurrection(container) {
+            container.innerHTML = `
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-amber-50 border-l-4 border-amber-600 p-4 mb-8">
+                        <h3 class="font-bold text-amber-800">40 Días de Gloria</h3>
+                        <p class="text-sm text-amber-900">Desde la Resurrección (Domingo de Pascua) hasta la Ascensión, Jesús se apareció repetidamente para confirmar la fe de los discípulos y explicar las Escrituras.</p>
+                    </div>
+
+                    <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-stone-300 before:to-transparent">
+                        ${appearancesDB.map((app, index) => `
+                            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-stone-100 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 text-xl">
+                                    ${app.icon}
+                                </div>
+                                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-4 rounded border border-stone-200 shadow-sm card-hover">
+                                    <div class="flex items-center justify-between space-x-2 mb-1">
+                                        <div class="font-bold text-stone-900">${app.to}</div>
+                                        <div class="text-xs font-mono text-stone-400">#${index + 1}</div>
+                                    </div>
+                                    <div class="text-xs text-amber-600 font-semibold mb-2 uppercase tracking-wide">${app.place}</div>
+                                    <p class="text-stone-600 text-sm">${app.desc}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderParables(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${parablesDB.map(p => `
+                        <div class="bg-white p-6 rounded border border-stone-200 shadow-sm hover:border-amber-500 transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-lg text-stone-800">${p.name}</h3>
+                                <span class="text-xs font-mono bg-stone-100 px-2 py-1 rounded text-stone-500">${p.ref}</span>
+                            </div>
+                            <div class="mb-3">
+                                <span class="text-xs font-bold text-white bg-stone-600 px-2 py-0.5 rounded-full">${p.theme}</span>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed border-t border-stone-100 pt-3">
+                                ${p.msg}
+                            </p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

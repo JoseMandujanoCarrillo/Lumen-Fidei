@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Documentación Católica | Lourdes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .card-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Nav -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-cross text-blue-700 text-2xl"></i>
+                <span class="font-bold text-lg tracking-tight">Portal de Documentación</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#" class="hover:text-blue-700 transition">Inicio</a>
+                <a href="#temas" class="hover:text-blue-700 transition">Temas</a>
+                <a href="#" class="hover:text-blue-700 transition">Acerca de</a>
+            </nav>
+            <div class="text-xs text-slate-400 font-mono hidden sm:block">
+                v1.1.0
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-blue-900 py-20 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+            <p class="text-blue-200 font-semibold tracking-widest uppercase text-sm mb-4">Parroquia de Nuestra Señora de Lourdes</p>
+            <h1 class="serif-title text-4xl md:text-6xl text-white mb-6">Recursos Teológicos y Catequéticos</h1>
+            <p class="text-blue-100 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+                Espacio dedicado a la formación cristiana, profundizando en el misterio de la Santísima Trinidad, la vida de la Virgen María y la fe de la Iglesia.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#temas" class="bg-white text-blue-900 px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition-colors">
+                    Explorar Temas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="temas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Secciones de Formación</h2>
+            <div class="h-1 w-20 bg-blue-700"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Dios Padre -->
+            <div class="card-gradient rounded-3xl p-8 border border-slate-200 hover-lift flex flex-col h-full">
+                <div class="w-14 h-14 bg-orange-100 text-orange-700 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-sun text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Dios Padre</h3>
+                <p class="text-slate-600 mb-6 flex-grow">
+                    El misterio de la Creación, la Providencia Divina y nuestra filiación adoptiva como hijos de Dios.
+                </p>
+                <ul class="space-y-3 mb-8 text-sm text-slate-500">
+                    <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Atributos Divinos</li>
+                    <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> El Plan de Salvación</li>
+                    <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-2"></i> Padre Nuestro</li>
+                </ul>
+                <a href="DiosPadre.html" class="w-full bg-orange-700 text-white py-3 rounded-xl font-semibold hover:bg-orange-800 transition text-center">
+                    Ver Documentación
+                </a>
+            </div>
+
+            <!-- Dios Hijo -->
+            <div class="card-gradient rounded-3xl p-8 border border-slate-200 hover-lift flex flex-col h-full">
+                <div class="w-14 h-14 bg-red-100 text-red-700 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-heart text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Dios Hijo</h3>
+                <p class="text-slate-600 mb-6 flex-grow">
+                    Cristología: El misterio del Verbo Encarnado, su vida, pasión, muerte y resurrección para nuestra redención.
+                </p>
+                <ul class="space-y-3 mb-8 text-sm text-slate-500">
+                    <li class="flex items-center"><i class="fas fa-check text-red-500 mr-2"></i> Misterio de la Encarnación</li>
+                    <li class="flex items-center"><i class="fas fa-check text-red-500 mr-2"></i> Las Parábolas</li>
+                    <li class="flex items-center"><i class="fas fa-check text-red-500 mr-2"></i> El Misterio Pascual</li>
+                </ul>
+                <a href="DiosHijo.html" class="w-full bg-red-700 text-white py-3 rounded-xl font-semibold hover:bg-red-800 transition text-center">
+                    Ver Documentación
+                </a>
+            </div>
+
+            <!-- Pneumatología -->
+            <div class="card-gradient rounded-3xl p-8 border border-slate-200 hover-lift flex flex-col h-full">
+                <div class="w-14 h-14 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-dove text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Pneumatología</h3>
+                <p class="text-slate-600 mb-6 flex-grow">
+                    Estudio sobre la Persona y la acción del Espíritu Santo. Dones, frutos y su presencia en la historia de la salvación.
+                </p>
+                <ul class="space-y-3 mb-8 text-sm text-slate-500">
+                    <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> Los 7 Dones del Espíritu</li>
+                    <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> El Espíritu en la Biblia</li>
+                    <li class="flex items-center"><i class="fas fa-check text-blue-500 mr-2"></i> Concepto de Inhabitación</li>
+                </ul>
+                <a href="Pneumatologia.html" class="w-full bg-blue-700 text-white py-3 rounded-xl font-semibold hover:bg-blue-800 transition text-center">
+                    Ver Documentación
+                </a>
+            </div>
+
+            <!-- Mariología -->
+            <div class="card-gradient rounded-3xl p-8 border border-slate-200 hover-lift flex flex-col h-full">
+                <div class="w-14 h-14 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-crown text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Mariología</h3>
+                <p class="text-slate-600 mb-6 flex-grow">
+                    Profundización en la figura de la Virgen María, Madre de Dios y Madre de la Iglesia. Dogmas y devociones.
+                </p>
+                <ul class="space-y-3 mb-8 text-sm text-slate-500">
+                    <li class="flex items-center"><i class="fas fa-check text-indigo-500 mr-2"></i> Los 4 Dogmas Marianos</li>
+                    <li class="flex items-center"><i class="fas fa-check text-indigo-500 mr-2"></i> El Santo Rosario</li>
+                    <li class="flex items-center"><i class="fas fa-check text-indigo-500 mr-2"></i> María en la Liturgia</li>
+                </ul>
+                <a href="VigenMaria.html" class="w-full bg-indigo-700 text-white py-3 rounded-xl font-semibold hover:bg-indigo-800 transition text-center">
+                    Ver Documentación
+                </a>
+            </div>
+
+            <!-- Sacramentos y Liturgia -->
+            <div class="card-gradient rounded-3xl p-8 border border-slate-200 hover-lift flex flex-col h-full">
+                <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-scroll text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Liturgia y Sacramentos</h3>
+                <p class="text-slate-600 mb-6 flex-grow">
+                    Recursos sobre la vida sacramental de la Iglesia y la celebración del misterio de Cristo en el tiempo.
+                </p>
+                <ul class="space-y-3 mb-8 text-sm text-slate-500">
+                    <li class="flex items-center"><i class="fas fa-check text-amber-500 mr-2"></i> El Año Litúrgico</li>
+                    <li class="flex items-center"><i class="fas fa-check text-amber-500 mr-2"></i> Signos y Símbolos</li>
+                    <li class="flex items-center"><i class="fas fa-check text-amber-500 mr-2"></i> Vida de los Santos</li>
+                </ul>
+                <button onclick="showMessage('Liturgia')" class="w-full bg-amber-600 text-white py-3 rounded-xl font-semibold hover:bg-amber-700 transition">
+                    Ver Documentación
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Message -->
+    <div id="message-box" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-[100] px-4">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
+            <i class="fas fa-hammer text-slate-400 text-4xl mb-4"></i>
+            <h4 id="modal-title" class="text-xl font-bold mb-2">Sección en construcción</h4>
+            <p id="modal-text" class="text-slate-600 mb-6">Esta sección se está vinculando con los materiales de la DIDINEC.</p>
+            <button onclick="hideMessage()" class="bg-slate-900 text-white px-6 py-2 rounded-lg font-medium hover:bg-slate-800 transition">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h4 class="text-white font-bold text-lg mb-2">Parroquia de Nuestra Señora de Lourdes</h4>
+                    <p class="text-sm">Yucatán, México</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm mb-1">Desarrollado por:</p>
+                    <p class="text-white font-semibold">José Manuel Mandujano Carrillo</p>
+                    <p class="text-xs mt-2 italic text-slate-500">Ingeniería en Desarrollo de Software Multiplataforma</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-800 text-center text-xs">
+                &copy; 2024 Portal de Documentación Católica. Material basado en DIDINEC.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showMessage(section) {
+            const modal = document.getElementById('message-box');
+            const title = document.getElementById('modal-title');
+            const text = document.getElementById('modal-text');
+            
+            title.innerText = "Accediendo a " + section;
+            text.innerText = "Estamos cargando la documentación de " + section + " para la Parroquia de Lourdes. Estará disponible próximamente.";
+            
+            modal.classList.remove('hidden');
+        }
+
+        function hideMessage() {
+            document.getElementById('message-box').classList.add('hidden');
+        }
+
+        // Cerrar modal al hacer click fuera
+        window.onclick = function(event) {
+            const modal = document.getElementById('message-box');
+            if (event.target == modal) {
+                hideMessage();
+            }
+        }
+    </script>
+</body>
+</html>

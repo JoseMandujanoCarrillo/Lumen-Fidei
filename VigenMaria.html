@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compendio Mariano: Vida y Apariciones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-sky-700">Compendio Mariano</span>
+                </div>
+                <div class="hidden sm:flex space-x-8 items-center">
+                    <button onclick="scrollToSection('hero')" class="text-slate-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition">Inicio</button>
+                    <button onclick="scrollToSection('life')" class="text-slate-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition">Vida Terrenal</button>
+                    <button onclick="scrollToSection('dogmas')" class="text-slate-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition">Dogmas</button>
+                    <button onclick="scrollToSection('apparitions')" class="text-slate-600 hover:text-sky-600 px-3 py-2 rounded-md text-sm font-medium transition">Apariciones</button>
+                </div>
+                <div class="flex items-center sm:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-slate-500 hover:text-slate-700 focus:outline-none p-2">
+                        <span class="text-2xl">☰</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden sm:hidden bg-white border-t border-slate-100 p-4">
+             <button onclick="scrollToSection('hero'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-600">Inicio</button>
+             <button onclick="scrollToSection('life'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-600">Vida Terrenal</button>
+             <button onclick="scrollToSection('dogmas'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-600">Dogmas</button>
+             <button onclick="scrollToSection('apparitions'); toggleMobileMenu()" class="block w-full text-left py-2 text-slate-600">Apariciones</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="bg-gradient-to-r from-sky-100 to-white py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl">
+                <span class="block text-sky-700">La Virgen María</span>
+                <span class="block text-2xl sm:text-3xl font-medium text-slate-500 mt-2">Madre, Intercesora y Modelo de Fe</span>
+            </h1>
+            <p class="mt-3 max-w-md mx-auto text-base text-slate-600 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
+                Explora la historia completa desde la perspectiva católica: su humanidad en los Evangelios, los dogmas de fe y sus apariciones reconocidas a lo largo de la historia.
+            </p>
+            <div class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
+                <div class="rounded-md shadow">
+                    <button onclick="scrollToSection('life')" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-sky-600 hover:bg-sky-700 md:py-4 md:text-lg transition">
+                        Comenzar Recorrido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- SECCIÓN 1: VIDA -->
+        <section id="life" class="py-16 bg-white scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900">Su Humanidad y Vida Terrenal</h2>
+                    <p class="mt-4 text-lg text-slate-600">
+                        María no fue un ser divino, sino una mujer judía de Nazaret. Su humanidad es clave para la Encarnación.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 rounded-xl p-4 shadow-inner border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-700 mb-4 px-2">Cronología Evangélica</h3>
+                        <div id="life-nav" class="space-y-2"></div>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-lg border border-slate-100 p-8 flex flex-col justify-center min-h-[400px]">
+                        <div id="life-content" class="fade-in">
+                            <span class="text-sky-500 font-bold tracking-wide uppercase text-sm" id="life-scripture">Lucas 1:26-38</span>
+                            <h3 class="text-3xl font-serif text-slate-800 mt-2 mb-4" id="life-title">La Anunciación</h3>
+                            <div class="prose prose-slate max-w-none text-slate-600">
+                                <p id="life-desc" class="text-lg leading-relaxed">
+                                    El Arcángel Gabriel visita a María... (Cargando)
+                                </p>
+                            </div>
+                            <div class="mt-6 pt-6 border-t border-slate-100">
+                                <p class="text-sm text-slate-400 italic">Tema clave: <span id="life-theme" class="text-slate-600 not-italic">Humildad y Obediencia</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: DOGMAS -->
+        <section id="dogmas" class="py-16 bg-slate-50 scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900">Los 4 Dogmas Marianos</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-sky-500">
+                        <div class="text-4xl mb-4">👑</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Maternidad Divina</h3>
+                        <p class="text-slate-600 text-sm">María es verdaderamente Madre de Dios (Theotokos) porque dio a luz a la segunda persona de la Trinidad.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-amber-400">
+                        <div class="text-4xl mb-4">🕊️</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Virginidad Perpetua</h3>
+                        <p class="text-slate-600 text-sm">María fue virgen antes, durante y después del parto como signo de consagración total.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-sky-300">
+                        <div class="text-4xl mb-4">✨</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Inmaculada Concepción</h3>
+                        <p class="text-slate-600 text-sm">Preservada de toda mancha de pecado original desde el primer instante de su concepción.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-indigo-500">
+                        <div class="text-4xl mb-4">☁️</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Asunción</h3>
+                        <p class="text-slate-600 text-sm">Al final de su vida terrenal, fue asunta en cuerpo y alma a la gloria celestial.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: APARICIONES -->
+        <section id="apparitions" class="py-16 bg-white scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900">Apariciones Marianas Aprobadas</h2>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="w-full lg:w-1/3 flex flex-col space-y-6">
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4">Explorar Apariciones</h3>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Filtrar por Región</label>
+                                <select id="region-filter" class="w-full border-slate-300 rounded-md shadow-sm p-2 bg-white border focus:ring-sky-500 focus:border-sky-500">
+                                    <option value="all">Todas las Regiones</option>
+                                    <option value="Europe">Europa</option>
+                                    <option value="Americas">América</option>
+                                    <option value="Africa">África</option>
+                                    <option value="Asia">Asia</option>
+                                </select>
+                            </div>
+                            <div class="h-64 overflow-y-auto custom-scroll pr-2" id="apparition-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-2/3">
+                        <div id="apparition-detail" class="bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden min-h-[500px] flex flex-col">
+                            <div class="bg-sky-600 p-6 text-white">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h2 id="app-title" class="text-3xl font-serif font-bold">Selecciona una Aparición</h2>
+                                        <p id="app-meta" class="text-sky-100 mt-1"></p>
+                                    </div>
+                                    <div id="app-icon-large" class="text-4xl opacity-80">📖</div>
+                                </div>
+                            </div>
+                            <div class="p-8 flex-grow">
+                                <h4 class="text-lg font-bold text-slate-800 mb-2">Historia y Mensaje</h4>
+                                <p id="app-desc" class="text-slate-600 mb-6 leading-relaxed">Selecciona un elemento de la lista de la izquierda para ver los detalles.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div class="bg-slate-50 p-4 rounded-lg">
+                                        <h5 class="font-bold text-slate-700 text-sm uppercase mb-1">Día Festivo</h5>
+                                        <p id="app-feast" class="text-slate-900">-</p>
+                                    </div>
+                                    <div class="bg-slate-50 p-4 rounded-lg">
+                                        <h5 class="font-bold text-slate-700 text-sm uppercase mb-1">Región</h5>
+                                        <p id="app-region-text" class="text-slate-900">-</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-bold text-slate-800 mb-2">Temas Centrales</h4>
+                                <div id="app-tags" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow border border-slate-100">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 text-center">Distribución Geográfica (Rosario Misionero)</h3>
+                        <div class="chart-container">
+                            <canvas id="geoChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center text-slate-400 mt-2">Colores: Rojo (América), Amarillo (Asia), Blanco (Europa), Verde (África), Azul (Oceanía).</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border border-slate-100">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 text-center">Línea de Tiempo Histórica</h3>
+                        <div class="chart-container">
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2023 Compendio Mariano Interactivo. Desarrollado para formación catequética.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA STORE ---
+        const lifeEvents = [
+            { id: 'conception', title: 'La Inmaculada Concepción', scripture: 'Lucas 1:28 ("Llena de gracia")', desc: 'Aunque el nacimiento de María no está en la Biblia, la tradición y el dogma (1854) afirman que fue concebida sin Pecado Original en el seno de su madre, Santa Ana, para ser digna morada de Dios.', theme: 'Gracia y Predestinación' },
+            { id: 'annunciation', title: 'La Anunciación', scripture: 'Lucas 1:26-38', desc: 'El Arcángel Gabriel anuncia el nacimiento de Jesús. María responde con su "Fiat" (Hágase), aceptando libremente colaborar en el plan divino.', theme: 'Obediencia y Fe' },
+            { id: 'visitation', title: 'La Visitación', scripture: 'Lucas 1:39-56', desc: 'María viaja para ayudar a su prima Isabel. Isabel, llena del Espíritu Santo, la llama "Madre de mi Señor".', theme: 'Caridad y Servicio' },
+            { id: 'nativity', title: 'El Nacimiento de Jesús', scripture: 'Lucas 2:1-20', desc: 'En Belén, María da a luz a Jesús en la pobreza de un pesebre. Ella "guardaba todas estas cosas en su corazón".', theme: 'Pobreza y Contemplación' },
+            { id: 'presentation', title: 'Presentación en el Templo', scripture: 'Lucas 2:22-38', desc: 'Simeón profetiza que "una espada atravesará tu alma", prediciendo los sufrimientos que María compartirá con su Hijo.', theme: 'Corredención y Sacrificio' },
+            { id: 'cana', title: 'Las Bodas de Caná', scripture: 'Juan 2:1-11', desc: 'Primera intervención pública de María. Su frase "Hagan lo que Él les diga" señala siempre a Cristo.', theme: 'Intercesión' },
+            { id: 'cross', title: 'Al Pie de la Cruz', scripture: 'Juan 19:25-27', desc: 'Jesús entrega a María al discípulo Juan, estableciéndola como Madre espiritual de toda la Iglesia.', theme: 'Maternidad Espiritual' },
+            { id: 'pentecost', title: 'Pentecostés', scripture: 'Hechos 1:14', desc: 'María persevera en oración con los Apóstoles esperando el Espíritu Santo.', theme: 'Unidad de la Iglesia' }
+        ];
+
+const apparitions = [
+    {
+        id: 'pilar',
+        title: 'Nuestra Señora del Pilar',
+        year: 40,
+        location: 'Zaragoza, España',
+        region: 'Europe',
+        seer: 'Apóstol Santiago',
+        feast: '12 de Octubre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Virgen_del_Pilar_Zaragoza.jpg/300px-Virgen_del_Pilar_Zaragoza.jpg',
+        desc: 'Ocurrida mediante bilocación mientras María aún vivía. Se apareció sobre una columna de mármol para animar al Apóstol Santiago en su misión evangelizadora en España.',
+        message: 'Permanece firme en la fe.',
+        approval: 'Tradición Apostólica',
+        tags: ['Fortaleza', 'Evangelización'],
+        icon: '🏛️'
+    },
+    {
+        id: 'guadalupe',
+        title: 'Nuestra Señora de Guadalupe',
+        year: 1531,
+        location: 'Ciudad de México, México',
+        region: 'Americas',
+        seer: 'San Juan Diego',
+        feast: '12 de Diciembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Virgen_de_Guadalupe.jpg/350px-Virgen_de_Guadalupe.jpg',
+        desc: 'Dejó su imagen grabada en la tilma de Juan Diego. Su aparición detuvo los sacrificios humanos y unió a las culturas indígena y española bajo una misma fe materna.',
+        message: '¿No estoy yo aquí que soy tu Madre?',
+        approval: 'Vaticano (Pontificia)',
+        tags: ['Consuelo', 'Identidad', 'Maternidad'],
+        icon: '🌹'
+    },
+    {
+        id: 'vailankanni',
+        title: 'Nuestra Señora de la Salud',
+        year: 1570,
+        location: 'Tamil Nadu, India',
+        region: 'Asia',
+        seer: 'Joven pastor y náufragos',
+        feast: '8 de Septiembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Our_Lady_of_Vailankanni.jpg/300px-Our_Lady_of_Vailankanni.jpg',
+        desc: 'Conocida como la "Lourdes de Oriente". Se manifestó a un niño que llevaba leche y luego salvó a marineros portugueses de una tormenta. Es un centro masivo de sanación.',
+        message: 'Madre que cuida la salud de los pobres.',
+        approval: 'Vaticano (Basílica)',
+        tags: ['Salud', 'Milagros'],
+        icon: '🇮🇳'
+    },
+    {
+        id: 'laus',
+        title: 'Nuestra Señora de Laus',
+        year: 1664,
+        location: 'Saint-Étienne-le-Laus, Francia',
+        region: 'Europe',
+        seer: 'Benoîte Rencurel',
+        feast: '1 de Mayo',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Notre_Dame_du_Laus.jpg/300px-Notre_Dame_du_Laus.jpg',
+        desc: 'Las apariciones duraron 54 años. El objetivo principal fue la creación de un centro de confesión para la reconciliación de los pecadores con Dios.',
+        message: 'He pedido Laus para la conversión de los pecadores.',
+        approval: 'Vaticano (2008)',
+        tags: ['Misericordia', 'Confesión'],
+        icon: '⚖️'
+    },
+    {
+        id: 'lavang',
+        title: 'Nuestra Señora de La Vang',
+        year: 1798,
+        location: 'La Vang, Vietnam',
+        region: 'Asia',
+        seer: 'Cristianos perseguidos',
+        feast: '22 de Noviembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Our_Lady_of_La_Vang_Statue.jpg/300px-Our_Lady_of_La_Vang_Statue.jpg',
+        desc: 'Se apareció en la selva a cristianos que huían de la persecución. Les enseñó a hervir hojas para curar enfermedades y les dio consuelo en el martirio.',
+        message: 'Vuestras oraciones serán escuchadas aquí.',
+        approval: 'Vaticano (Basílica)',
+        tags: ['Persecución', 'Consuelo'],
+        icon: '🇻🇳'
+    },
+    {
+        id: 'ruedubac',
+        title: 'Nuestra Señora de la Medalla Milagrosa',
+        year: 1830,
+        location: 'París, Francia',
+        region: 'Europe',
+        seer: 'Santa Catalina Labouré',
+        feast: '27 de Noviembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Miraculous_Medal.jpg/300px-Miraculous_Medal.jpg',
+        desc: 'Reveló el diseño de la Medalla Milagrosa. Es el inicio de las grandes apariciones modernas, enfocadas en la protección de María sobre el mundo.',
+        message: 'Venid al pie de este altar, las gracias se derramarán.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Gracia', 'Protección'],
+        icon: '🏅'
+    },
+    {
+        id: 'lasalette',
+        title: 'Nuestra Señora de La Salette',
+        year: 1846,
+        location: 'Isère, Francia',
+        region: 'Europe',
+        seer: 'Maximin y Mélanie',
+        feast: '19 de Septiembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/La_Salette.jpg/300px-La_Salette.jpg',
+        desc: 'Apareció llorando por los pecados de la humanidad, especialmente el olvido de Dios y el trabajo en domingo. Pidió conversión para evitar hambrunas.',
+        message: 'Si mi pueblo no se somete, dejaré libre el brazo de mi Hijo.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Conversión', 'Lágrimas'],
+        icon: '⛰️'
+    },
+    {
+        id: 'lourdes',
+        title: 'Nuestra Señora de Lourdes',
+        year: 1858,
+        location: 'Lourdes, Francia',
+        region: 'Europe',
+        seer: 'Santa Bernadette Soubirous',
+        feast: '11 de Febrero',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Virgen_Lourdes.jpg/300px-Virgen_Lourdes.jpg',
+        desc: 'Confirmó el dogma de la Inmaculada Concepción. Pidió oración, penitencia y el uso del agua de la gruta para la sanación de los enfermos.',
+        message: 'Yo soy la Inmaculada Concepción.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Sanación', 'Penitencia'],
+        icon: '💧'
+    },
+    {
+        id: 'champion',
+        title: 'Nuestra Señora del Buen Auxilio',
+        year: 1859,
+        location: 'Wisconsin, USA',
+        region: 'Americas',
+        seer: 'Adele Brise',
+        feast: '9 de Octubre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Our_Lady_of_Good_Help_Statue.jpg/300px-Our_Lady_of_Good_Help_Statue.jpg',
+        desc: 'Única aparición aprobada en EE.UU. María pidió a la vidente enseñar el catecismo a los niños para salvar sus almas en una tierra de frontera.',
+        message: 'Enseña a los niños lo que deben saber para salvarse.',
+        approval: 'Diocesana (2010)',
+        tags: ['Catequesis', 'Educación'],
+        icon: '🇺🇸'
+    },
+    {
+        id: 'pontmain',
+        title: 'Nuestra Señora de Pontmain',
+        year: 1871,
+        location: 'Mayenne, Francia',
+        region: 'Europe',
+        seer: 'Niños del pueblo',
+        feast: '17 de Enero',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Notre-Dame_de_Pontmain.jpg/300px-Notre-Dame_de_Pontmain.jpg',
+        desc: 'Aparición silenciosa en el cielo durante la guerra. Un mensaje escrito apareció en el cielo pidiendo a los fieles que rezaran, pues Dios escucharía pronto.',
+        message: 'Pero rezad, hijos míos. Dios os escuchará en poco tiempo.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Esperanza', 'Oración'],
+        icon: '⭐'
+    },
+    {
+        id: 'pellevoisin',
+        title: 'Nuestra Señora de Pellevoisin',
+        year: 1876,
+        location: 'Indre, Francia',
+        region: 'Europe',
+        seer: 'Estelle Faguette',
+        feast: '14 de Febrero',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Notre_Dame_de_Pellevoisin.jpg/300px-Notre_Dame_de_Pellevoisin.jpg',
+        desc: 'La Virgen sanó milagrosamente a Estelle de una enfermedad terminal y le entregó el Escapulario del Sagrado Corazón, pidiendo confianza en Su Hijo.',
+        message: 'Yo soy toda misericordiosa.',
+        approval: 'Vaticano (Escapulario)',
+        tags: ['Misericordia', 'Corazón'],
+        icon: '❤️'
+    },
+    {
+        id: 'gietrzwald',
+        title: 'Nuestra Señora de Gietrzwałd',
+        year: 1877,
+        location: 'Polonia',
+        region: 'Europe',
+        seer: 'Justyna y Barbara',
+        feast: '27 de Junio',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Gietrzwald_Virgen.jpg/300px-Gietrzwald_Virgen.jpg',
+        desc: 'Habló en polaco (idioma prohibido entonces) pidiendo el rezo del Rosario. Fue clave para mantener la fe y la identidad del pueblo polaco.',
+        message: 'Deseo que recéis el Rosario todos los días.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Rosario', 'Identidad'],
+        icon: '📿'
+    },
+    {
+        id: 'knock',
+        title: 'Nuestra Señora de Knock',
+        year: 1879,
+        location: 'Knock, Irlanda',
+        region: 'Europe',
+        seer: '15 personas',
+        feast: '21 de Agosto',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Knock_Apparition_Tableau.jpg/350px-Knock_Apparition_Tableau.jpg',
+        desc: 'Aparición silenciosa de María con San José y San Juan Evangelista frente a un cordero sobre un altar. Resalta el valor del sacrificio eucarístico.',
+        message: '(Aparición silenciosa: El mensaje es la Eucaristía).',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Eucaristía', 'Silencio'],
+        icon: '🐑'
+    },
+    {
+        id: 'fatima',
+        title: 'Nuestra Señora de Fátima',
+        year: 1917,
+        location: 'Fátima, Portugal',
+        region: 'Europe',
+        seer: 'Lucía, Francisco y Jacinta',
+        feast: '13 de Mayo',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Our_Lady_of_Fatima.jpg/300px-Our_Lady_of_Fatima.jpg',
+        desc: 'Pidió el rezo del Rosario por la paz mundial, reveló tres secretos y realizó el Milagro del Sol ante miles de personas. Urge a la conversión.',
+        message: 'Recen el Rosario todos los días para alcanzar la paz.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Paz', 'Rosario', 'Sacrificio'],
+        icon: '☀️'
+    },
+    {
+        id: 'beauraing',
+        title: 'Nuestra Señora de Beauraing',
+        year: 1932,
+        location: 'Namur, Bélgica',
+        region: 'Europe',
+        seer: '5 niños',
+        feast: '22 de Agosto',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Virgen_Beauraing.jpg/300px-Virgen_Beauraing.jpg',
+        desc: 'La "Virgen del Corazón de Oro". Pidió a los niños que fueran "siempre buenos" y enfatizó la importancia del sacrificio personal por los pecadores.',
+        message: '¿Amáis a mi Hijo? ¿Me amáis a mí? Entonces, sacrificaos.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Sacrificio', 'Corazón'],
+        icon: '💛'
+    },
+    {
+        id: 'banneux',
+        title: 'Nuestra Señora de Banneux',
+        year: 1933,
+        location: 'Lieja, Bélgica',
+        region: 'Europe',
+        seer: 'Mariette Beco',
+        feast: '15 de Enero',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Notre-Dame_des_Pauvres.jpg/300px-Notre-Dame_des_Pauvres.jpg',
+        desc: 'Se presentó como la "Virgen de los Pobres". Llevó a la vidente a un manantial y dijo que esa fuente estaba reservada para todas las naciones para aliviar el sufrimiento.',
+        message: 'Vengo a aliviar el sufrimiento.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Pobres', 'Alivio'],
+        icon: '🤲'
+    },
+    {
+        id: 'ilebouchard',
+        title: 'Nuestra Señora de la Oración',
+        year: 1947,
+        location: 'Francia',
+        region: 'Europe',
+        seer: '4 niñas',
+        feast: '8 de Diciembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/L_Ile-Bouchard_Virgen.jpg/300px-L_Ile-Bouchard_Virgen.jpg',
+        desc: 'En un momento de crisis política extrema en Francia, María pidió a los niños rezar por la patria y por la familia.',
+        message: 'Rezad por Francia, que tiene mucha necesidad.',
+        approval: 'Diocesana (2001)',
+        tags: ['Patria', 'Familia'],
+        icon: '🇫🇷'
+    },
+    {
+        id: 'siracusa',
+        title: 'Nuestra Señora de las Lágrimas',
+        year: 1953,
+        location: 'Siracusa, Italia',
+        region: 'Europe',
+        seer: 'Familia Iannuso',
+        feast: '29 de Agosto',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Madonnina_Lacrime_Siracusa.jpg/300px-Madonnina_Lacrime_Siracusa.jpg',
+        desc: 'Una imagen de yeso del Inmaculado Corazón derramó lágrimas humanas durante cuatro días. Las lágrimas fueron analizadas científicamente y confirmadas como reales.',
+        message: 'Lágrimas que llaman al arrepentimiento.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Lágrimas', 'Conversión'],
+        icon: '😭'
+    },
+    {
+        id: 'zeitun',
+        title: 'Nuestra Señora de Zeitún',
+        year: 1968,
+        location: 'El Cairo, Egipto',
+        region: 'Africa',
+        seer: 'Millones de personas',
+        feast: '2 de Abril',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Zeitun_Apparition.jpg/350px-Zeitun_Apparition.jpg',
+        desc: 'Apariciones de luz sobre una iglesia copta. Fue vista por cristianos, musulmanes y ateos por igual. No hubo mensaje verbal, solo una presencia de paz y luz.',
+        message: '(Presencia silenciosa de unidad).',
+        approval: 'Iglesia Copta / Vaticano (Reconocida)',
+        tags: ['Luz', 'Ecumenismo'],
+        icon: '✨'
+    },
+    {
+        id: 'akita',
+        title: 'Nuestra Señora de Akita',
+        year: 1973,
+        location: 'Akita, Japón',
+        region: 'Asia',
+        seer: 'Sor Agnes Sasagawa',
+        feast: '15 de Septiembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Our_Lady_of_Akita_Statue.jpg/300px-Our_Lady_of_Akita_Statue.jpg',
+        desc: 'Una estatua de madera lloró 101 veces. El mensaje advierte sobre una gran purificación de la Iglesia y del mundo si no hay arrepentimiento.',
+        message: 'Rezad mucho las oraciones del Rosario.',
+        approval: 'Diocesana (Reconocida)',
+        tags: ['Penitencia', 'Advertencia'],
+        icon: '🇯🇵'
+    },
+    {
+        id: 'betania',
+        title: 'Nuestra Señora de Betania',
+        year: 1976,
+        location: 'Venezuela',
+        region: 'Americas',
+        seer: 'María Esperanza',
+        feast: '25 de Marzo',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Virgen_de_Betania.jpg/300px-Virgen_de_Betania.jpg',
+        desc: 'Se presentó como la "Reconciliadora de todos los pueblos". Cientos de personas fueron testigos de las apariciones de forma colectiva.',
+        message: 'Hijos míos, os doy mi corazón para que se reconcilien.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Reconciliación', 'Unidad'],
+        icon: '🇻🇪'
+    },
+    {
+        id: 'cuapa',
+        title: 'Nuestra Señora de Cuapa',
+        year: 1980,
+        location: 'Nicaragua',
+        region: 'Americas',
+        seer: 'Bernardo Martínez',
+        feast: '8 de Mayo',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Virgen_Cuapa.jpg/300px-Virgen_Cuapa.jpg',
+        desc: 'En medio de un conflicto civil, María pidió no solo rezar el Rosario, sino vivir en paz, cumplir los deberes diarios y amar al prójimo.',
+        message: 'Hagan la paz. No pidan solo la paz, háganla.',
+        approval: 'Diocesana (Reconocida)',
+        tags: ['Paz', 'Justicia'],
+        icon: '🇳🇮'
+    },
+    {
+        id: 'kibeho',
+        title: 'Nuestra Señora de Kibeho',
+        year: 1981,
+        location: 'Kibeho, Ruanda',
+        region: 'Africa',
+        seer: '3 jóvenes',
+        feast: '28 de Noviembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Our_Lady_of_Kibeho.jpg/300px-Our_Lady_of_Kibeho.jpg',
+        desc: 'Advirtió sobre una "río de sangre" si el odio entre tribus no cesaba. Es un llamado a la oración del corazón para evitar la tragedia.',
+        message: 'Arrepentíos, arrepentíos, arrepentíos.',
+        approval: 'Vaticano (Oficial)',
+        tags: ['Paz', 'Advertencia'],
+        icon: '🌍'
+    },
+    {
+        id: 'sannicolas',
+        title: 'Nuestra Señora de San Nicolás',
+        year: 1983,
+        location: 'Argentina',
+        region: 'Americas',
+        seer: 'Gladys Motta',
+        feast: '25 de Septiembre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Virgen_San_Nicolas.jpg/300px-Virgen_San_Nicolas.jpg',
+        desc: 'Mensajes constantes sobre la importancia de volver a las Sagradas Escrituras y dejarse guiar por la mano de la Madre hacia Jesús.',
+        message: 'Leed la Biblia y rezad el Rosario.',
+        approval: 'Diocesana (2016)',
+        tags: ['Guía', 'Biblia'],
+        icon: '🇦🇷'
+    },
+    {
+        id: 'carmen',
+        title: 'Nuestra Señora del Carmen',
+        year: 1251,
+        location: 'Inglaterra',
+        region: 'Europe',
+        seer: 'San Simón Stock',
+        feast: '16 de Julio',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Our_Lady_of_Mount_Carmel.jpg/300px-Our_Lady_of_Mount_Carmel.jpg',
+        desc: 'Entrega del Escapulario carmelita como signo de salvación y protección para quienes mueran vistiendo este hábito con devoción.',
+        message: 'Este será el privilegio para ti y para todos los carmelitas.',
+        approval: 'Vaticano (Universal)',
+        tags: ['Escapulario', 'Promesa'],
+        icon: '⚓'
+    },
+    {
+        id: 'rosario',
+        title: 'Nuestra Señora del Rosario',
+        year: 1208,
+        location: 'Francia',
+        region: 'Europe',
+        seer: 'Santo Domingo de Guzmán',
+        feast: '7 de Octubre',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Virgin_of_the_Rosary.jpg/300px-Virgin_of_the_Rosary.jpg',
+        desc: 'María entregó el Rosario a Santo Domingo como el "arma" espiritual para vencer la herejía y convertir los corazones mediante la meditación de la vida de Cristo.',
+        message: 'Propaga mi Rosario, que es el camino a mi Hijo.',
+        approval: 'Vaticano (Universal)',
+        tags: ['Rosario', 'Batalla'],
+        icon: '📿'
+    }
+];
+        // --- STATE ---
+        let selectedApparitionId = 'guadalupe';
+
+        // --- DOM ---
+        const lifeNav = document.getElementById('life-nav');
+        const lifeTitle = document.getElementById('life-title');
+        const lifeScripture = document.getElementById('life-scripture');
+        const lifeDesc = document.getElementById('life-desc');
+        const lifeTheme = document.getElementById('life-theme');
+        const lifeContent = document.getElementById('life-content');
+        const appList = document.getElementById('apparition-list');
+        const regionFilter = document.getElementById('region-filter');
+
+        // --- INIT ---
+        function init() {
+            renderLifeNav();
+            renderApparitionList();
+            renderCharts();
+            selectLifeEvent(0);
+            selectApparition('guadalupe');
+
+            regionFilter.addEventListener('change', (e) => {
+                renderApparitionList(e.target.value);
+            });
+        }
+
+        function renderLifeNav() {
+            lifeNav.innerHTML = '';
+            lifeEvents.forEach((event, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left px-4 py-3 rounded-lg text-sm transition border-l-4 border-transparent hover:bg-sky-50`;
+                btn.innerHTML = event.title;
+                btn.onclick = () => selectLifeEvent(index);
+                lifeNav.appendChild(btn);
+            });
+        }
+
+        function selectLifeEvent(index) {
+            const event = lifeEvents[index];
+            Array.from(lifeNav.children).forEach((btn, i) => {
+                btn.className = i === index ? 
+                    'w-full text-left px-4 py-3 rounded-lg text-sm transition bg-sky-50 text-sky-700 font-bold border-l-4 border-sky-500 shadow-sm' : 
+                    'w-full text-left px-4 py-3 rounded-lg text-sm transition text-slate-600 hover:bg-slate-50 border-l-4 border-transparent';
+            });
+            lifeTitle.textContent = event.title;
+            lifeScripture.textContent = event.scripture;
+            lifeDesc.textContent = event.desc;
+            lifeTheme.textContent = event.theme;
+        }
+
+        function renderApparitionList(filter = 'all') {
+            appList.innerHTML = '';
+            apparitions.filter(a => filter === 'all' || a.region === filter).forEach(app => {
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-lg cursor-pointer transition mb-2 border ${app.id === selectedApparitionId ? 'bg-sky-100 border-sky-300' : 'bg-white border-slate-100 hover:bg-slate-50'}`;
+                div.onclick = () => selectApparition(app.id);
+                div.innerHTML = `<span class="mr-2">${app.icon}</span> <strong>${app.title}</strong>`;
+                appList.appendChild(div);
+            });
+        }
+
+        function selectApparition(id) {
+            selectedApparitionId = id;
+            const app = apparitions.find(a => a.id === id);
+            document.getElementById('app-title').textContent = app.title;
+            document.getElementById('app-meta').textContent = `${app.year} • ${app.location} • Vidente: ${app.seer}`;
+            document.getElementById('app-desc').textContent = app.desc;
+            document.getElementById('app-feast').textContent = app.feast;
+            document.getElementById('app-region-text').textContent = app.region;
+            document.getElementById('app-icon-large').textContent = app.icon;
+            
+            const tagContainer = document.getElementById('app-tags');
+            tagContainer.innerHTML = '';
+            app.tags.forEach(t => {
+                const s = document.createElement('span');
+                s.className = 'bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm font-medium';
+                s.textContent = t;
+                tagContainer.appendChild(s);
+            });
+            renderApparitionList(regionFilter.value);
+        }
+
+        function renderCharts() {
+            // Data Agregation
+            const regions = {};
+            apparitions.forEach(a => regions[a.region] = (regions[a.region] || 0) + 1);
+
+            // 1. GEOGRAPHIC CHART (ROSARIO MISIONERO COLORS)
+            const regionLabels = { 'Americas': 'América', 'Asia': 'Asia', 'Europe': 'Europa', 'Africa': 'África', 'Oceania': 'Oceanía' };
+            const regionColors = { 'Americas': '#ef4444', 'Asia': '#facc15', 'Europe': '#ffffff', 'Africa': '#22c55e', 'Oceania': '#3b82f6' };
+
+            const ctxGeo = document.getElementById('geoChart').getContext('2d');
+            new Chart(ctxGeo, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(regions).map(k => regionLabels[k] || k),
+                    datasets: [{
+                        data: Object.values(regions),
+                        backgroundColor: Object.keys(regions).map(k => regionColors[k] || '#cbd5e1'),
+                        borderColor: '#cbd5e1', // Borde gris para que el blanco sea visible
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            // 2. TIMELINE CHART
+            const sortedApps = [...apparitions].sort((a,b) => a.year - b.year);
+            const ctxTime = document.getElementById('timeChart').getContext('2d');
+            new Chart(ctxTime, {
+                type: 'bar',
+                data: {
+                    labels: sortedApps.map(a => a.title.split(' ').pop()),
+                    datasets: [{
+                        label: 'Año',
+                        data: sortedApps.map(a => a.year),
+                        backgroundColor: '#38bdf8',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { min: 1500, max: 2025 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

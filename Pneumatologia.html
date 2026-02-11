@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumatología: El Espíritu Santo en la Tradición Católica</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Styles configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'holy-gold': '#C5A059',
+                        'holy-red': '#8A1C1C',
+                        'church-stone': '#F5F5F4',
+                        'deep-blue': '#1E293B',
+                        'spirit-white': '#FAFAF9'
+                    },
+                    fontFamily: {
+                        'serif': ['Cinzel', 'serif'],
+                        'sans': ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Styling per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint specifically for the chart */
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Hover Effects */
+        .fruit-card {
+            transition: all 0.3s ease;
+        }
+        .fruit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #C5A059;
+        }
+    </style>
+    
+    <!-- Chosen Palette: Holy Gold & Red (Liturgical) -->
+    <!-- Application Structure Plan: 
+         1. Header & Context: Introduction to Pneumatology (Theology of the Spirit).
+         2. Theological Identity: Who is He? (Trinity relations).
+         3. Interactive Gifts: Radar Chart to explore the 7 gifts visually.
+         4. Biblical Timeline: Vertical timeline showing the revelation from OT to Pentecost.
+         5. Symbols Gallery: Interactive tabs explaining Fire, Water, Dove, etc.
+         6. Fruits of the Spirit: Grid layout with hover details for the 12 fruits.
+         7. Action & Prayer: The Spirit in Sacraments and daily life.
+         Why: This structure moves from abstract theology -> biblical history -> tangible symbols -> practical application (gifts/fruits), facilitating deep understanding for faithful and students.
+    -->
+    <!-- Visualization & Content Choices:
+         - Radar Chart (Chart.js): Best for showing the "7 Gifts" as a complete spectrum of spiritual capability. Interaction allows deep diving into each gift's definition.
+         - Timeline (HTML/Tailwind): Essential for showing the progression of Revelation (Ruah -> Incarnation -> Pentecost).
+         - Tabbed Gallery: Clean way to present multiple symbols without cluttering the page.
+         - Grid/Cards: For the 12 fruits, allowing easy scanning and drilling down.
+         - NO SVG/Mermaid: All icons are unicode or CSS shapes, graphs are Chart.js Canvas.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+</head>
+<body class="bg-church-stone text-gray-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md border-b-4 border-holy-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-serif text-holy-red font-bold">Pneumatología</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="scrollToSection('inicio')" class="text-gray-600 hover:text-holy-red transition">Inicio</button>
+                    <button onclick="scrollToSection('teologia')" class="text-gray-600 hover:text-holy-red transition">Teología</button>
+                    <button onclick="scrollToSection('dones')" class="text-gray-600 hover:text-holy-red transition">Los 7 Dones</button>
+                    <button onclick="scrollToSection('historia')" class="text-gray-600 hover:text-holy-red transition">Historia</button>
+                    <button onclick="scrollToSection('frutos')" class="text-gray-600 hover:text-holy-red transition">Frutos</button>
+                </div>
+                <!-- Mobile menu button wrapper -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-holy-red focus:outline-none">
+                        <span class="text-2xl">☰</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 p-4">
+             <button onclick="scrollToSection('inicio')" class="block w-full text-left py-2 text-gray-600">Inicio</button>
+             <button onclick="scrollToSection('teologia')" class="block w-full text-left py-2 text-gray-600">Teología</button>
+             <button onclick="scrollToSection('dones')" class="block w-full text-left py-2 text-gray-600">Los 7 Dones</button>
+             <button onclick="scrollToSection('historia')" class="block w-full text-left py-2 text-gray-600">Historia</button>
+             <button onclick="scrollToSection('frutos')" class="block w-full text-left py-2 text-gray-600">Frutos</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative bg-deep-blue text-white py-20 px-4 text-center overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+        <div class="relative z-10 max-w-4xl mx-auto fade-in">
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-holy-gold mb-6">El Espíritu Santo</h1>
+            <p class="text-xl md:text-2xl font-light mb-8 italic">"Dominum et Vivificantem" (Señor y Dador de Vida)</p>
+            <p class="text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                Bienvenido al compendio interactivo de Pneumatología. Explore la teología, los dones, los frutos y la acción de la Tercera Persona de la Santísima Trinidad en la historia de la salvación y en el alma del creyente.
+            </p>
+            <div class="flex justify-center gap-4">
+                <button onclick="scrollToSection('teologia')" class="bg-holy-red hover:bg-red-800 text-white px-6 py-3 rounded-lg font-bold transition shadow-lg border border-red-900">
+                    Comenzar Estudio
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theology Section -->
+    <section id="teologia" class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif text-holy-red mb-4">Identidad Teológica</h2>
+                <div class="w-24 h-1 bg-holy-gold mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    El Espíritu Santo no es una energía impersonal, sino una <strong>Persona Divina</strong>. Es el Amor sustancial entre el Padre y el Hijo. En esta sección exploramos su definición dogmática y sus títulos principales.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                <!-- Interactive Text Cards -->
+                <div class="space-y-4">
+                    <div class="bg-stone-50 p-6 rounded-lg border-l-4 border-holy-gold shadow-sm hover:bg-stone-100 transition cursor-pointer" onclick="updateTheology('persona')">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Tercera Persona de la Trinidad</h3>
+                        <p class="text-sm text-gray-600">Consustancial al Padre y al Hijo. Es adorado y glorificado con ellos.</p>
+                    </div>
+                    <div class="bg-stone-50 p-6 rounded-lg border-l-4 border-holy-red shadow-sm hover:bg-stone-100 transition cursor-pointer" onclick="updateTheology('paraclito')">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">El Paráclito</h3>
+                        <p class="text-sm text-gray-600">Significa "aquel que es llamado al lado de uno". Abogado, Defensor y Consolador.</p>
+                    </div>
+                    <div class="bg-stone-50 p-6 rounded-lg border-l-4 border-blue-600 shadow-sm hover:bg-stone-100 transition cursor-pointer" onclick="updateTheology('ruah')">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Ruah (Soplo)</h3>
+                        <p class="text-sm text-gray-600">Término hebreo que significa viento, aliento, espíritu. El principio vital de la creación.</p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Content Display -->
+                <div id="theology-display" class="bg-deep-blue text-white p-8 rounded-xl shadow-2xl min-h-[300px] flex flex-col justify-center relative">
+                    <div class="absolute top-4 right-4 text-holy-gold text-4xl opacity-50">✦</div>
+                    <h3 id="theo-title" class="text-2xl font-serif text-holy-gold mb-4">Tercera Persona de la Trinidad</h3>
+                    <p id="theo-desc" class="text-lg leading-relaxed text-gray-200">
+                        El Espíritu Santo es una de las tres personas de la Santísima Trinidad. No fue creado, sino que procede eternamente del Padre y del Hijo. La fe católica profesa que el Espíritu es Señor y dador de vida. En el Credo Niceno-Constantinopolitano confesamos: "Creo en el Espíritu Santo... que con el Padre y el Hijo recibe una misma adoración y gloria".
+                    </p>
+                    <div class="mt-6 pt-6 border-t border-gray-700">
+                        <span class="text-sm text-gray-400 uppercase tracking-widest">Referencia Catecismo</span>
+                        <p id="theo-ref" class="text-sm text-holy-gold mt-1">CIC 685, 691</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 7 Gifts Section (Interactive Radar Chart) -->
+    <section id="dones" class="py-16 px-4 bg-stone-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-serif text-holy-red mb-4">Los 7 Dones del Espíritu Santo</h2>
+                <div class="w-24 h-1 bg-holy-gold mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    Los dones son disposiciones permanentes que hacen al hombre dócil para seguir los impulsos del Espíritu Santo. Interactúa con el gráfico para comprender cada don.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                
+                <!-- CHART CONTAINER -->
+                <div class="bg-white p-4 rounded-xl shadow-lg flex flex-col items-center">
+                    <h3 class="text-lg font-bold text-gray-500 mb-2 uppercase tracking-wide">Espectro de Santificación</h3>
+                    <div class="chart-container">
+                        <canvas id="giftsChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-400 mt-2">Haz clic en los puntos o nombres del gráfico para ver detalles.</p>
+                </div>
+
+                <!-- Description Panel -->
+                <div id="gift-details" class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-holy-gold h-full flex flex-col justify-center">
+                    <h3 id="gift-title" class="text-3xl font-serif text-holy-red mb-4">Sabiduría</h3>
+                    <div class="mb-4">
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Intelectual</span>
+                        <span class="bg-red-100 text-red-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded">Contemplativo</span>
+                    </div>
+                    <p id="gift-desc" class="text-gray-700 text-lg mb-6 leading-relaxed">
+                        Es el primero y mayor de los siete dones. Nos da el gusto por las cosas de Dios y nos permite juzgar las cosas creadas bajo la perspectiva divina. No es conocimiento teórico, sino un "sabor" espiritual de la verdad.
+                    </p>
+                    <div class="bg-stone-50 p-4 rounded border border-stone-200">
+                        <p class="text-sm font-bold text-gray-500 uppercase mb-2">Efecto en el alma:</p>
+                        <p id="gift-effect" class="text-gray-800 italic">"Ver todo con los ojos de Dios."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Symbols Interactive Gallery -->
+    <section id="simbolos" class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif text-holy-red mb-8 text-center">Símbolos del Espíritu</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">
+                Como el Espíritu Santo es invisible, la Biblia utiliza imágenes y símbolos para ayudarnos a comprender su misterio y su acción. Selecciona un símbolo para descubrir su significado.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="showSymbol('agua')" class="symbol-btn px-6 py-2 rounded-full border border-gray-300 hover:bg-blue-50 hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition active-symbol" data-symbol="agua">💧 El Agua</button>
+                <button onclick="showSymbol('fuego')" class="symbol-btn px-6 py-2 rounded-full border border-gray-300 hover:bg-red-50 hover:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-500 transition" data-symbol="fuego">🔥 El Fuego</button>
+                <button onclick="showSymbol('paloma')" class="symbol-btn px-6 py-2 rounded-full border border-gray-300 hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 transition" data-symbol="paloma">🕊️ La Paloma</button>
+                <button onclick="showSymbol('aceite')" class="symbol-btn px-6 py-2 rounded-full border border-gray-300 hover:bg-yellow-50 hover:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition" data-symbol="aceite">🏺 La Unción</button>
+                <button onclick="showSymbol('viento')" class="symbol-btn px-6 py-2 rounded-full border border-gray-300 hover:bg-indigo-50 hover:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" data-symbol="viento">💨 El Viento</button>
+            </div>
+
+            <div id="symbol-content" class="bg-stone-50 rounded-2xl p-8 md:p-12 shadow-inner border border-stone-200 transition-all duration-300">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="text-6xl md:text-9xl animate-pulse" id="symbol-icon">💧</div>
+                    <div>
+                        <h3 id="symbol-title" class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">El Agua Viva</h3>
+                        <p id="symbol-text" class="text-lg text-gray-700 leading-relaxed mb-4">
+                            El simbolismo del agua es significativo de la acción del Espíritu Santo en el Bautismo, ya que, después de la invocación del Espíritu Santo, ésta se convierte en el signo sacramental eficaz del nuevo nacimiento.
+                        </p>
+                        <blockquote id="symbol-quote" class="border-l-4 border-holy-gold pl-4 italic text-gray-600">
+                            "El que tenga sed, venga a mí; y beba el que cree en mí... De sus entrañas brotarán ríos de agua viva." (Juan 7, 37-38)
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline of Revelation -->
+    <section id="historia" class="py-16 px-4 bg-stone-100">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif text-holy-red mb-12 text-center">Revelación en la Historia</h2>
+            
+            <div class="relative border-l-4 border-holy-gold ml-4 md:ml-10 space-y-12">
+                
+                <!-- Event 1 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-white border-4 border-holy-gold rounded-full group-hover:bg-holy-gold transition"></div>
+                    <h3 class="text-xl font-bold text-gray-800">La Creación (Antiguo Testamento)</h3>
+                    <span class="text-sm font-semibold text-holy-red">El Principio</span>
+                    <p class="mt-2 text-gray-600 bg-white p-4 rounded shadow-sm">
+                        El "Ruah Elohim" (Espíritu de Dios) aleteaba sobre las aguas. Es el soplo de vida que transforma el caos en cosmos y da vida a Adán.
+                    </p>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-white border-4 border-holy-gold rounded-full group-hover:bg-holy-gold transition"></div>
+                    <h3 class="text-xl font-bold text-gray-800">Los Profetas</h3>
+                    <span class="text-sm font-semibold text-holy-red">Siglos VIII - IV a.C.</span>
+                    <p class="mt-2 text-gray-600 bg-white p-4 rounded shadow-sm">
+                        El Espíritu habla por los profetas, prometiendo un Mesías sobre quien reposará el Espíritu (Isaías 11) y un corazón nuevo para el pueblo (Ezequiel 36).
+                    </p>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-white border-4 border-holy-gold rounded-full group-hover:bg-holy-gold transition"></div>
+                    <h3 class="text-xl font-bold text-gray-800">La Encarnación</h3>
+                    <span class="text-sm font-semibold text-holy-red">Plenitud de los Tiempos</span>
+                    <p class="mt-2 text-gray-600 bg-white p-4 rounded shadow-sm">
+                        Por obra del Espíritu Santo, la Virgen María concibe al Hijo de Dios. El Espíritu es el artífice de la "obra maestra" de Dios: Jesús.
+                    </p>
+                </div>
+
+                <!-- Event 4 -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-white border-4 border-holy-gold rounded-full group-hover:bg-holy-gold transition"></div>
+                    <h3 class="text-xl font-bold text-gray-800">Pentecostés</h3>
+                    <span class="text-sm font-semibold text-holy-red">Nacimiento de la Iglesia</span>
+                    <p class="mt-2 text-gray-600 bg-white p-4 rounded shadow-sm">
+                        50 días después de la Resurrección, el Espíritu desciende como fuego y viento sobre los Apóstoles. La Iglesia recibe el poder para evangelizar a todas las naciones.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 12 Fruits Grid -->
+    <section id="frutos" class="py-16 px-4 bg-white mb-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-serif text-holy-red mb-4">Los 12 Frutos del Espíritu Santo</h2>
+                <div class="w-24 h-1 bg-holy-gold mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-3xl mx-auto">
+                    A diferencia de los dones (que son hábitos), los frutos son actos, obras virtuosas que realizamos con facilidad y alegría gracias a la presencia del Espíritu. (Gálatas 5, 22-23 y Tradición).
+                </p>
+                
+                <!-- Filters -->
+                <div class="flex flex-wrap justify-center gap-2 mt-6">
+                    <button onclick="filterFruits('all')" class="px-4 py-1 bg-gray-200 hover:bg-gray-300 rounded-full text-sm font-semibold transition text-gray-700">Todos</button>
+                    <button onclick="filterFruits('mente')" class="px-4 py-1 bg-blue-100 hover:bg-blue-200 rounded-full text-sm font-semibold transition text-blue-800">Mente & Espíritu</button>
+                    <button onclick="filterFruits('projimo')" class="px-4 py-1 bg-green-100 hover:bg-green-200 rounded-full text-sm font-semibold transition text-green-800">Hacia el Prójimo</button>
+                    <button onclick="filterFruits('cuerpo')" class="px-4 py-1 bg-red-100 hover:bg-red-200 rounded-full text-sm font-semibold transition text-red-800">Autodominio</button>
+                </div>
+            </div>
+
+            <div id="fruits-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards will be injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-blue text-white py-12 border-t-8 border-holy-gold">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <h3 class="text-2xl font-serif text-holy-gold mb-2">Pneumatología</h3>
+                <p class="text-gray-400 text-sm">Basado en el Catecismo de la Iglesia Católica y el curso de Pneumatología.</p>
+                <p class="text-gray-500 text-xs mt-2">Generado para estudio teológico interactivo.</p>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="italic text-lg text-gray-300 mb-2">"Veni, Creator Spiritus"</p>
+                <div class="flex gap-4 justify-center md:justify-end">
+                    <span class="text-2xl" title="Fe">✝️</span>
+                    <span class="text-2xl" title="Esperanza">⚓</span>
+                    <span class="text-2xl" title="Caridad">❤️</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA STORE ---
+        const appData = {
+            theology: {
+                persona: {
+                    title: "Tercera Persona de la Trinidad",
+                    desc: "El Espíritu Santo es una de las tres personas de la Santísima Trinidad. No fue creado, sino que procede eternamente del Padre y del Hijo. La fe católica profesa que el Espíritu es Señor y dador de vida. Es el Amor personal con el que el Padre ama al Hijo y el Hijo ama al Padre.",
+                    ref: "CIC 685, 691"
+                },
+                paraclito: {
+                    title: "El Paráclito (Abogado)",
+                    desc: "Jesús promete a sus apóstoles enviarles 'otro Paráclito' (Juan 14, 16). Esta palabra griega significa 'aquel que es llamado al lado de uno'. Se traduce como Consolador, Abogado y Defensor. Es quien nos defiende del acusador y nos consuela en la tristeza.",
+                    ref: "Juan 14:16, CIC 692"
+                },
+                ruah: {
+                    title: "Ruah: El Soplo Divino",
+                    desc: "En el Antiguo Testamento, la palabra hebrea 'Ruah' significa soplo, aire, viento. Es la fuerza vital de Dios que actúa misteriosamente pero realmente. En la creación, es el aliento de vida; en la historia, es la fuerza que unge a jueces, reyes y profetas.",
+                    ref: "Gen 1:2, CIC 691"
+                }
+            },
+            gifts: [
+                { name: 'Sabiduría', value: 10, category: 'Intelectual', desc: 'Gusto por las cosas de Dios; ver la realidad según la perspectiva divina.', effect: 'Ordena el amor hacia Dios sobre todo.' },
+                { name: 'Entendimiento', value: 9, category: 'Intelectual', desc: 'Profundiza en las verdades de fe; intuye el sentido oculto de las Escrituras.', effect: 'Penetra los misterios divinos.' },
+                { name: 'Consejo', value: 8, category: 'Práctico', desc: 'Nos guía en situaciones concretas para elegir lo que más conviene a la gloria de Dios.', effect: 'Decisión correcta en momentos difíciles.' },
+                { name: 'Fortaleza', value: 8, category: 'Práctico', desc: 'Firmeza en las dificultades y constancia en la búsqueda del bien. Resistencia ante el mal.', effect: 'Heroísmo en la fe (Martirio).' },
+                { name: 'Ciencia', value: 9, category: 'Intelectual', desc: 'Juzgar rectamente las cosas creadas; ver la huella de Dios en la creación.', effect: 'Desapego de lo mundano, aprecio de lo creado.' },
+                { name: 'Piedad', value: 10, category: 'Voluntad', desc: 'Relación filial con Dios; nos hace sentirnos hijos amados y tratar a Dios con ternura.', effect: 'Oración confiada y fraternidad.' },
+                { name: 'Temor de Dios', value: 7, category: 'Voluntad', desc: 'No es miedo, sino reverencia y asombro ante la majestad divina; horror al pecado.', effect: 'Humildad y adoración.' }
+            ],
+            symbols: {
+                agua: { icon: "💧", title: "El Agua Viva", quote: "El que tenga sed, venga a mí; y beba...", text: "Simboliza la acción del Espíritu Santo en el Bautismo. El agua limpia, refresca y da vida. Sin el agua del Espíritu, el alma es tierra seca." },
+                fuego: { icon: "🔥", title: "El Fuego Transformador", quote: "Se les aparecieron lenguas como de fuego...", text: "Simboliza la energía transformadora de los actos del Espíritu Santo. El fuego purifica lo impuro e ilumina la oscuridad. En Pentecostés, descendió como fuego sobre los discípulos." },
+                paloma: { icon: "🕊️", title: "La Paloma", quote: "Vio al Espíritu de Dios descender como paloma...", text: "En el Bautismo de Jesús, el Espíritu aparece en forma de paloma. Es símbolo de pureza, sencillez y paz. Recuerda también a la paloma de Noé que anuncia el fin del diluvio (reconciliación)." },
+                aceite: { icon: "🏺", title: "La Unción (Aceite)", quote: "Dios ungió con el Espíritu Santo...", text: "El simbolismo de la unción con el óleo es tan fuerte que se ha convertido en sinónimo del Espíritu Santo. En la Confirmación, la unción (crismación) es el signo sacramental." },
+                viento: { icon: "💨", title: "El Viento (Soplo)", quote: "El viento sopla donde quiere...", text: "El viento es invisible pero sus efectos son reales. Así es el Espíritu: no lo vemos, pero sentimos su fuerza que mueve a la Iglesia y a las almas hacia Dios." }
+            },
+            fruits: [
+                { name: "Caridad", type: "mente", desc: "El amor sobrenatural a Dios y al prójimo.", icon: "❤️" },
+                { name: "Gozo", type: "mente", desc: "Alegría profunda que no depende de circunstancias.", icon: "😊" },
+                { name: "Paz", type: "mente", desc: "Tranquilidad del orden en el alma.", icon: "🕊️" },
+                { name: "Paciencia", type: "projimo", desc: "Soportar las adversidades sin tristeza excesiva.", icon: "⏳" },
+                { name: "Longanimidad", type: "projimo", desc: "Ánimo largo; esperar sin cansarse los bienes divinos.", icon: "🔭" },
+                { name: "Bondad", type: "projimo", desc: "Inclinación a hacer el bien a todos.", icon: "🤲" },
+                { name: "Benignidad", type: "projimo", desc: "Dulzura y suavidad en el trato.", icon: "🍯" },
+                { name: "Mansedumbre", type: "projimo", desc: "Frenar la ira y el rencor.", icon: "🐑" },
+                { name: "Fe (Fidelidad)", type: "mente", desc: "Lealtad y cumplimiento de las promesas.", icon: "🛡️" },
+                { name: "Modestia", type: "cuerpo", desc: "Moderación en acciones, palabras y vestido.", icon: "😌" },
+                { name: "Continencia", type: "cuerpo", desc: "Dominio de sí mismo, especialmente en los apetitos.", icon: "🤐" },
+                { name: "Castidad", type: "cuerpo", desc: "Uso recto de la sexualidad según el estado de vida.", icon: "⚜️" }
+            ]
+        };
+
+        // --- STATE MANAGEMENT ---
+        let currentSymbol = 'agua';
+        let giftsChartInstance = null;
+
+        // --- CORE FUNCTIONS ---
+
+        // 1. Navigation
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+                toggleMobileMenu(false); // Force close
+            }
+        }
+
+        function toggleMobileMenu(forceState) {
+            const menu = document.getElementById('mobile-menu');
+            if (forceState !== undefined) {
+                if(!forceState) menu.classList.add('hidden');
+                else menu.classList.remove('hidden');
+            } else {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        // 2. Theology Update
+        function updateTheology(key) {
+            const data = appData.theology[key];
+            const display = document.getElementById('theology-display');
+            
+            // Simple fade effect
+            display.style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('theo-title').textContent = data.title;
+                document.getElementById('theo-desc').textContent = data.desc;
+                document.getElementById('theo-ref').textContent = data.ref;
+                display.style.opacity = '1';
+            }, 300);
+        }
+
+        // 3. Symbols Update
+        function showSymbol(key) {
+            // Update Text/Icon
+            const data = appData.symbols[key];
+            const content = document.getElementById('symbol-content');
+            
+            content.style.opacity = '0';
+            content.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                document.getElementById('symbol-icon').textContent = data.icon;
+                document.getElementById('symbol-title').textContent = data.title;
+                document.getElementById('symbol-quote').textContent = '"' + data.quote + '"';
+                document.getElementById('symbol-text').textContent = data.text;
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 300);
+
+            // Update Buttons styles
+            document.querySelectorAll('.symbol-btn').forEach(btn => {
+                if(btn.dataset.symbol === key) {
+                    btn.classList.add('bg-stone-200', 'ring-2', 'ring-gray-400');
+                } else {
+                    btn.classList.remove('bg-stone-200', 'ring-2', 'ring-gray-400');
+                }
+            });
+        }
+
+        // 4. Fruits Rendering & Filter
+        function renderFruits(filterType) {
+            const container = document.getElementById('fruits-grid');
+            container.innerHTML = '';
+
+            appData.fruits.forEach(fruit => {
+                if (filterType === 'all' || fruit.type === filterType) {
+                    const card = document.createElement('div');
+                    card.className = 'fruit-card bg-stone-50 p-6 rounded-lg border border-stone-200 hover:bg-white text-center';
+                    card.innerHTML = `
+                        <div class="text-4xl mb-3">${fruit.icon}</div>
+                        <h4 class="text-xl font-bold text-holy-red mb-2">${fruit.name}</h4>
+                        <p class="text-gray-600 text-sm">${fruit.desc}</p>
+                    `;
+                    container.appendChild(card);
+                }
+            });
+        }
+
+        function filterFruits(type) {
+            const grid = document.getElementById('fruits-grid');
+            grid.style.opacity = '0';
+            setTimeout(() => {
+                renderFruits(type);
+                grid.style.opacity = '1';
+            }, 200);
+        }
+
+        // 5. Chart.js Implementation (Gifts)
+        function initChart() {
+            const ctx = document.getElementById('giftsChart').getContext('2d');
+            
+            // Data prep
+            const labels = appData.gifts.map(g => g.name);
+            const dataValues = appData.gifts.map(g => g.value);
+
+            giftsChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Intensidad Espiritual',
+                        data: dataValues,
+                        backgroundColor: 'rgba(197, 160, 89, 0.4)', // Holy Gold transparent
+                        borderColor: '#C5A059',
+                        pointBackgroundColor: '#8A1C1C',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#8A1C1C'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e5e7eb' },
+                            grid: { color: '#e5e7eb' },
+                            pointLabels: {
+                                font: { size: 12, family: "'Lato', sans-serif", weight: 'bold' },
+                                color: '#4b5563'
+                            },
+                            ticks: { display: false, max: 10 }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return appData.gifts[context.dataIndex].category;
+                                }
+                            }
+                        }
+                    },
+                    onClick: (evt, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            updateGiftDetails(index);
+                        }
+                    },
+                    onHover: (evt, elements) => {
+                         evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                    }
+                }
+            });
+        }
+
+        function updateGiftDetails(index) {
+            const gift = appData.gifts[index];
+            const title = document.getElementById('gift-title');
+            const desc = document.getElementById('gift-desc');
+            const effect = document.getElementById('gift-effect');
+            
+            // Animation reset
+            const panel = document.getElementById('gift-details');
+            panel.classList.remove('fade-in');
+            void panel.offsetWidth; // trigger reflow
+            panel.classList.add('fade-in');
+
+            title.textContent = gift.name;
+            desc.textContent = gift.desc;
+            effect.textContent = `"${gift.effect}"`;
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            renderFruits('all');
+            showSymbol('agua'); // Default symbol
+        });
+
+    </script>
+</body>
+</html>

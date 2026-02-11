@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dios Padre: Estudio Teológico Católico</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Divina Lux (Cream, Gold, Deep Blue) -->
+    <!-- Application Structure Plan:
+        1. Hero Section: Introduction to the mystery of the Father.
+        2. Dashboard Navigation: Tabs for distinct theological eras/topics (Antiguo Testamento, Nuevo Testamento, Teología, Espiritualidad).
+        3. "La Revelación Progresiva" (Data Viz): Comparing the perception of God in OT vs NT using Chart.js.
+        4. "Los Nombres de Dios" (Interactive Grid): Exploring biblical titles.
+        5. "Teología Dogmática" (Interactive Attributes): Radar chart of Divine Attributes.
+        6. "Línea de Tiempo de la Salvación": HTML/CSS vertical timeline from Creation to Today (including mystics).
+        7. "El Rostro del Padre": Section on private revelations (Ravasio) and iconography.
+        This structure moves from historical data to spiritual intimacy.
+    -->
+    <!-- Visualization & Content Choices:
+        - Bar Chart: Frequency of "Padre" in Scripture. Goal: Show the explosion of intimacy Jesus brought.
+        - Radar Chart: Divine Attributes (Omnipotence, Mercy, Justice, etc.). Goal: Visualize the balance of God's nature.
+        - Interactive Timeline: HTML/CSS. Goal: Show the continuity of the Covenant.
+        - Card Grid: Quotes and Citations. Goal: Direct access to source texts.
+        - Confirmation: NO SVG graphics used. NO Mermaid JS used.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sacred-cream': '#F9F7F2',
+                        'sacred-gold': '#D4AF37',
+                        'sacred-gold-light': '#F3E5AB',
+                        'vatican-yellow': '#FFE135',
+                        'royal-blue': '#002366',
+                        'royal-blue-light': '#1A3C80',
+                        'text-gray': '#333333'
+                    },
+                    fontFamily: {
+                        'header': ['Cinzel', 'serif'],
+                        'body': ['Lato', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F7F2;
+            font-family: 'Lato', sans-serif;
+            color: #333333;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+        }
+        /* Chart Container Styling - Mandatory Strictness */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px; /* Max height constraint */
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        .tab-btn.active {
+            background-color: #002366;
+            color: #D4AF37;
+            border-bottom: 4px solid #D4AF37;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #D4AF37;
+            transform: translateX(-50%);
+        }
+        .citation-card {
+            transition: transform 0.2s;
+        }
+        .citation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-royal-blue text-white py-8 shadow-lg border-b-4 border-sacred-gold">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-sacred-gold mb-2">Mysterium Patris</h1>
+            <p class="text-sacred-cream text-lg md:text-xl font-light">Un Estudio Interactivo sobre Dios Padre en la Fe Católica</p>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-2 overflow-x-auto">
+            <div class="flex justify-center min-w-max space-x-2 md:space-x-8 py-2">
+                <button onclick="switchTab('intro')" id="tab-intro" class="tab-btn active px-4 py-2 text-sm md:text-base font-bold text-royal-blue hover:bg-gray-100 rounded-t-lg">Inicio</button>
+                <button onclick="switchTab('antiguo')" id="tab-antiguo" class="tab-btn px-4 py-2 text-sm md:text-base font-bold text-royal-blue hover:bg-gray-100 rounded-t-lg">Antiguo Testamento</button>
+                <button onclick="switchTab('nuevo')" id="tab-nuevo" class="tab-btn px-4 py-2 text-sm md:text-base font-bold text-royal-blue hover:bg-gray-100 rounded-t-lg">Nuevo Testamento</button>
+                <button onclick="switchTab('teologia')" id="tab-teologia" class="tab-btn px-4 py-2 text-sm md:text-base font-bold text-royal-blue hover:bg-gray-100 rounded-t-lg">Teología y Dogma</button>
+                <button onclick="switchTab('espiritualidad')" id="tab-espiritualidad" class="tab-btn px-4 py-2 text-sm md:text-base font-bold text-royal-blue hover:bg-gray-100 rounded-t-lg">Espiritualidad Hoy</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+
+        <!-- INTRO TAB -->
+        <section id="intro" class="tab-content block animate-fade-in">
+            <div class="max-w-4xl mx-auto text-center mb-10">
+                <h2 class="text-3xl font-bold text-royal-blue mb-4">La Paternidad Divina: Fuente y Origen</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    Bienvenidos a este estudio interactivo. En la fe católica, Dios Padre es la "fuente y origen de toda la divinidad". Aunque Dios es Uno, la Revelación nos ha mostrado progresivamente su rostro paternal. Este estudio analiza cómo la humanidad pasó de temer al Creador a abrazar al Padre ("Abba"), culminando en las enseñanzas de la Iglesia y las experiencias de los místicos.
+                </p>
+                <div class="p-4 bg-sacred-gold-light border-l-4 border-royal-blue rounded-r-lg text-left shadow-sm">
+                    <p class="italic text-royal-blue font-semibold">"Nadie conoce al Hijo sino el Padre, y nadie conoce al Padre sino el Hijo y aquel a quien el Hijo se lo quiera revelar."</p>
+                    <p class="text-right text-sm font-bold mt-2">— Mateo 11:27</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Data Viz: Frequency -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                    <h3 class="text-xl font-bold text-royal-blue mb-2 text-center">Frecuencia del término "Padre"</h3>
+                    <p class="text-sm text-gray-600 mb-4 text-center">Comparativa aproximada de las veces que se refiere a Dios como "Padre" explícitamente en las escrituras.</p>
+                    <div class="chart-container">
+                        <canvas id="frequencyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Core Concepts Grid -->
+                <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-royal-blue mb-4 text-center">Pilares del Estudio</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-sacred-gold-light transition cursor-pointer" onclick="switchTab('antiguo')">
+                            <span class="text-2xl mr-4">🏔️</span>
+                            <div>
+                                <h4 class="font-bold">El Dios Trascendente</h4>
+                                <p class="text-sm text-gray-600">Creador, Juez y Padre de Israel (AT).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-sacred-gold-light transition cursor-pointer" onclick="switchTab('nuevo')">
+                            <span class="text-2xl mr-4">✝️</span>
+                            <div>
+                                <h4 class="font-bold">Abba: Papá</h4>
+                                <p class="text-sm text-gray-600">La revelación íntima de Jesús (NT).</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-sacred-gold-light transition cursor-pointer" onclick="switchTab('teologia')">
+                            <span class="text-2xl mr-4">🕊️</span>
+                            <div>
+                                <h4 class="font-bold">La Trinidad</h4>
+                                <p class="text-sm text-gray-600">Relaciones de origen y amor.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OLD TESTAMENT TAB -->
+        <section id="antiguo" class="tab-content hidden animate-fade-in">
+            <div class="max-w-4xl mx-auto mb-8">
+                <h2 class="text-3xl font-bold text-royal-blue mb-4">El Antiguo Testamento: El Padre de la Nación</h2>
+                <p class="text-gray-700 mb-4">
+                    En el Antiguo Testamento, Dios se revela primero como <strong>Elohim</strong> (Creador poderoso) y <strong>Yahweh</strong> (El que Es). La paternidad de Dios se entiende inicialmente de manera colectiva: Él es Padre de Israel, su pueblo elegido, al cual cuida, corrige y guía como un padre a su hijo primogénito.
+                </p>
+            </div>
+
+            <!-- Timeline visualization using pure HTML/Tailwind -->
+            <div class="relative max-w-3xl mx-auto py-10">
+                <div class="timeline-line"></div>
+                
+                <!-- Event 1 -->
+                <div class="relative flex items-center justify-between mb-8 w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-sacred-gold shadow-xl w-8 h-8 rounded-full border-2 border-white justify-center text-white font-bold text-xs">1</div>
+                    <div class="order-1 bg-white rounded-lg shadow-xl w-5/12 px-6 py-4 border-l-4 border-royal-blue">
+                        <h3 class="font-bold text-royal-blue text-sm">La Creación (Génesis)</h3>
+                        <p class="text-xs text-gray-600 mt-1">Dios crea al hombre a su "imagen y semejanza". Establece la primera relación de origen.</p>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="relative flex items-center justify-between mb-8 w-full flex-row-reverse left-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-royal-blue shadow-xl w-8 h-8 rounded-full border-2 border-white justify-center text-white font-bold text-xs">2</div>
+                    <div class="order-1 bg-white rounded-lg shadow-xl w-5/12 px-6 py-4 border-r-4 border-sacred-gold">
+                        <h3 class="font-bold text-royal-blue text-sm">Éxodo 4:22</h3>
+                        <p class="text-xs text-gray-600 mt-1">"Israel es mi hijo, mi primogénito". La Paternidad colectiva y liberadora.</p>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="relative flex items-center justify-between mb-8 w-full right-timeline">
+                    <div class="order-1 w-5/12"></div>
+                    <div class="z-20 flex items-center order-1 bg-sacred-gold shadow-xl w-8 h-8 rounded-full border-2 border-white justify-center text-white font-bold text-xs">3</div>
+                    <div class="order-1 bg-white rounded-lg shadow-xl w-5/12 px-6 py-4 border-l-4 border-royal-blue">
+                        <h3 class="font-bold text-royal-blue text-sm">Profetas (Oseas 11:1)</h3>
+                        <p class="text-xs text-gray-600 mt-1">"Cuando Israel era niño, yo lo amé". Revelación de la ternura y misericordia paternal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+                <div class="bg-white p-4 rounded shadow border-t-4 border-royal-blue">
+                    <h4 class="font-bold text-lg mb-2">Creador</h4>
+                    <p class="text-sm text-gray-600">El origen de todo lo que existe. Distante en santidad, cercano en poder.</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow border-t-4 border-royal-blue">
+                    <h4 class="font-bold text-lg mb-2">Legislador</h4>
+                    <p class="text-sm text-gray-600">El Padre que instruye. La Ley es vista como una guía paternal para la vida.</p>
+                </div>
+                <div class="bg-white p-4 rounded shadow border-t-4 border-royal-blue">
+                    <h4 class="font-bold text-lg mb-2">Esposo de Israel</h4>
+                    <p class="text-sm text-gray-600">Una metáfora complementaria. La fidelidad de Dios a pesar de la infidelidad del pueblo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW TESTAMENT TAB -->
+        <section id="nuevo" class="tab-content hidden animate-fade-in">
+            <div class="max-w-4xl mx-auto mb-8">
+                <h2 class="text-3xl font-bold text-royal-blue mb-4">El Nuevo Testamento: La Revelación de "Abba"</h2>
+                <p class="text-gray-700 mb-6">
+                    Jesús trae una novedad radical. No llama a Dios simplemente "Padre" en sentido general, sino <strong>"Abba"</strong> (Marcos 14:36), un término arameo de extrema intimidad y confianza, equivalente a "Papá". Jesús revela que Dios es su Padre por naturaleza, y nuestro Padre por adopción a través de la Gracia.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Interactive Verse Explorer -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-bold text-royal-blue mb-4">Citas Clave del Hijo sobre el Padre</h3>
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-200 pb-2">
+                            <button onclick="toggleVerse('verse1')" class="flex justify-between w-full text-left font-bold text-gray-700 hover:text-royal-blue">
+                                <span>La Identidad (Juan 14:9)</span>
+                                <span>+</span>
+                            </button>
+                            <div id="verse1" class="hidden mt-2 text-sm text-gray-600 italic bg-gray-50 p-2 rounded">
+                                "El que me ha visto a mí, ha visto al Padre. ¿Cómo dices tú: «Muéstranos al Padre»?"
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 pb-2">
+                            <button onclick="toggleVerse('verse2')" class="flex justify-between w-full text-left font-bold text-gray-700 hover:text-royal-blue">
+                                <span>La Oración (Mateo 6:9)</span>
+                                <span>+</span>
+                            </button>
+                            <div id="verse2" class="hidden mt-2 text-sm text-gray-600 italic bg-gray-50 p-2 rounded">
+                                "Vosotros, pues, orad así: Padre nuestro que estás en los cielos, santificado sea tu nombre..."
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 pb-2">
+                            <button onclick="toggleVerse('verse3')" class="flex justify-between w-full text-left font-bold text-gray-700 hover:text-royal-blue">
+                                <span>El Amor (Juan 3:16)</span>
+                                <span>+</span>
+                            </button>
+                            <div id="verse3" class="hidden mt-2 text-sm text-gray-600 italic bg-gray-50 p-2 rounded">
+                                "Porque tanto amó Dios al mundo que dio a su Hijo único, para que todo el que crea en él no perezca..."
+                            </div>
+                        </div>
+                        <div class="border-b border-gray-200 pb-2">
+                            <button onclick="toggleVerse('verse4')" class="flex justify-between w-full text-left font-bold text-gray-700 hover:text-royal-blue">
+                                <span>La Adopción (Gálatas 4:6)</span>
+                                <span>+</span>
+                            </button>
+                            <div id="verse4" class="hidden mt-2 text-sm text-gray-600 italic bg-gray-50 p-2 rounded">
+                                "La prueba de que sois hijos es que Dios ha enviado a nuestros corazones el Espíritu de su Hijo que clama: ¡Abba, Padre!"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parable Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                    <h3 class="text-xl font-bold text-royal-blue mb-2">El Padre Misericordioso</h3>
+                    <p class="text-sm text-gray-600 mb-4">La parábola del Hijo Pródigo (Lucas 15) es la cumbre de la revelación de la misericordia del Padre.</p>
+                    
+                    <div class="bg-sacred-gold-light p-4 rounded-lg text-center">
+                        <h4 class="font-bold text-royal-blue mb-2">Acciones del Padre en la Parábola</h4>
+                        <div class="flex justify-around text-xs md:text-sm mt-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-10 h-10 bg-royal-blue text-white rounded-full flex items-center justify-center mb-1 font-bold">1</div>
+                                <span>Espera</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-10 h-10 bg-royal-blue text-white rounded-full flex items-center justify-center mb-1 font-bold">2</div>
+                                <span>Corre</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-10 h-10 bg-royal-blue text-white rounded-full flex items-center justify-center mb-1 font-bold">3</div>
+                                <span>Abraza</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-10 h-10 bg-royal-blue text-white rounded-full flex items-center justify-center mb-1 font-bold">4</div>
+                                <span>Restituye</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THEOLOGY TAB -->
+        <section id="teologia" class="tab-content hidden animate-fade-in">
+            <div class="max-w-4xl mx-auto mb-8">
+                <h2 class="text-3xl font-bold text-royal-blue mb-4">Teología y Dogma: La Primera Persona</h2>
+                <p class="text-gray-700 mb-6">
+                    El Dogma Católico define al Padre como la <strong>Primera Persona de la Santísima Trinidad</strong>. No es generado, no es creado, es el <em>Principio sin Principio</em>. De Él proceden eternamente el Hijo (por generación) y el Espíritu Santo (por espiración, junto con el Hijo).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Attributes Radar Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-royal-blue mb-2 text-center">Atributos Divinos</h3>
+                    <p class="text-xs text-center text-gray-500 mb-2">Equilibrio Perfecto de la Naturaleza Divina</p>
+                    <div class="chart-container">
+                        <canvas id="attributesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Theological Definitions -->
+                <div class="space-y-4">
+                    <div class="bg-white border-l-4 border-sacred-gold p-4 shadow">
+                        <h4 class="font-bold text-royal-blue">La Paternidad Eterna</h4>
+                        <p class="text-sm text-gray-700">Dios es Padre eternamente, no se "convirtió" en Padre. Siempre ha tenido al Hijo.</p>
+                    </div>
+                    <div class="bg-white border-l-4 border-royal-blue p-4 shadow">
+                        <h4 class="font-bold text-royal-blue">Creador de Todo</h4>
+                        <p class="text-sm text-gray-700">El Credo comienza: "Creo en Dios, Padre Todopoderoso, Creador del cielo y de la tierra". Es el origen de la vida.</p>
+                    </div>
+                    <div class="bg-white border-l-4 border-sacred-gold p-4 shadow">
+                        <h4 class="font-bold text-royal-blue">Providencia</h4>
+                        <p class="text-sm text-gray-700">El Padre cuida de la creación con sabiduría y amor, guiando la historia hacia su fin último.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPIRITUALITY TAB -->
+        <section id="espiritualidad" class="tab-content hidden animate-fade-in">
+            <div class="max-w-4xl mx-auto mb-8">
+                <h2 class="text-3xl font-bold text-royal-blue mb-4">Espiritualidad y Mística: Hasta el Día de Hoy</h2>
+                <p class="text-gray-700 mb-6">
+                    A lo largo de la historia de la Iglesia, aunque la devoción pública se centra en Cristo y la Eucaristía (camino al Padre), muchos santos y místicos han enfatizado una relación directa y tierna con Dios Padre.
+                </p>
+            </div>
+
+            <!-- Modern History & Mysticism Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1: Liturgy -->
+                <div class="bg-white p-6 rounded-lg shadow border-t-4 border-royal-blue hover:shadow-xl transition">
+                    <div class="text-3xl mb-3">🙏</div>
+                    <h3 class="font-bold text-lg mb-2">La Liturgia</h3>
+                    <p class="text-sm text-gray-600">Toda Misa se dirige al Padre, por el Hijo, en el Espíritu. La oración por excelencia es el "Padre Nuestro".</p>
+                </div>
+
+                <!-- Card 2: St Catherine -->
+                <div class="bg-white p-6 rounded-lg shadow border-t-4 border-sacred-gold hover:shadow-xl transition">
+                    <div class="text-3xl mb-3">🔥</div>
+                    <h3 class="font-bold text-lg mb-2">Santa Catalina de Siena (s. XIV)</h3>
+                    <p class="text-sm text-gray-600">En sus "Diálogos", conversa directamente con el Padre Eterno, quien le revela su amor y deseo de salvación de las almas.</p>
+                </div>
+
+                <!-- Card 3: Mother Eugenia -->
+                <div class="bg-white p-6 rounded-lg shadow border-t-4 border-royal-blue hover:shadow-xl transition">
+                    <div class="text-3xl mb-3">✉️</div>
+                    <h3 class="font-bold text-lg mb-2">Madre Eugenia Ravasio (1932)</h3>
+                    <p class="text-sm text-gray-600">Recibió revelaciones privadas (con Imprimatur local) donde el Padre pide una fiesta litúrgica y ser conocido y amado no por temor, sino por amor.</p>
+                </div>
+            </div>
+
+            <!-- Prayer Interactive -->
+            <div class="mt-12 bg-sacred-gold-light p-8 rounded-xl text-center shadow-inner">
+                <h3 class="text-2xl font-bold text-royal-blue mb-4">El Padre Nuestro</h3>
+                <p class="text-gray-700 mb-6 max-w-2xl mx-auto">La síntesis de todo el Evangelio. Haz clic en las peticiones para meditar su significado teológico.</p>
+                
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="showPrayerDetail('padre')" class="bg-white text-royal-blue px-4 py-2 rounded-full shadow hover:bg-royal-blue hover:text-white transition font-bold">Padre Nuestro</button>
+                    <button onclick="showPrayerDetail('nombre')" class="bg-white text-royal-blue px-4 py-2 rounded-full shadow hover:bg-royal-blue hover:text-white transition font-bold">Santificado sea tu Nombre</button>
+                    <button onclick="showPrayerDetail('reino')" class="bg-white text-royal-blue px-4 py-2 rounded-full shadow hover:bg-royal-blue hover:text-white transition font-bold">Venga tu Reino</button>
+                    <button onclick="showPrayerDetail('voluntad')" class="bg-white text-royal-blue px-4 py-2 rounded-full shadow hover:bg-royal-blue hover:text-white transition font-bold">Hágase tu Voluntad</button>
+                </div>
+
+                <div id="prayer-detail" class="mt-6 bg-white p-6 rounded-lg shadow-lg border border-royal-blue hidden animate-fade-in max-w-2xl mx-auto">
+                    <h4 id="prayer-title" class="font-bold text-xl text-royal-blue mb-2"></h4>
+                    <p id="prayer-text" class="text-gray-700 italic"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm text-gray-400">Estudio Teológico y Catequético basado en la Sagrada Escritura y el Catecismo de la Iglesia Católica.</p>
+            <p class="text-xs text-gray-500 mt-2">© 2023 Mysterium Patris SPA.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- State Management ---
+        const state = {
+            currentTab: 'intro',
+            prayerData: {
+                padre: {
+                    title: "Padre Nuestro que estás en el cielo",
+                    text: "Reconocemos nuestra identidad de hijos y la trascendencia de Dios. No está lejos, sino en la majestad de su santidad, que es nuestro verdadero hogar."
+                },
+                nombre: {
+                    title: "Santificado sea tu Nombre",
+                    text: "Pedimos que Dios sea reconocido como Santo por toda la humanidad, y que nuestra vida lo glorifique."
+                },
+                reino: {
+                    title: "Venga a nosotros tu Reino",
+                    text: "El Reino del Padre es justicia, paz y gozo en el Espíritu Santo. Pedimos que Cristo reine en los corazones."
+                },
+                voluntad: {
+                    title: "Hágase tu voluntad",
+                    text: "La voluntad del Padre es que todos los hombres se salven. Unimos nuestra voluntad a la suya, como hizo Jesús en Getsemaní."
+                }
+            }
+        };
+
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            // Update State
+            state.currentTab = tabId;
+
+            // UI Updates
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'bg-royal-blue', 'text-white'));
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('active'); // CSS handles specific styling
+        }
+
+        // --- Interactive Functions ---
+        function toggleVerse(verseId) {
+            const el = document.getElementById(verseId);
+            el.classList.toggle('hidden');
+        }
+
+        function showPrayerDetail(key) {
+            const data = state.prayerData[key];
+            const detailBox = document.getElementById('prayer-detail');
+            const title = document.getElementById('prayer-title');
+            const text = document.getElementById('prayer-text');
+
+            title.innerText = data.title;
+            text.innerText = data.text;
+            
+            detailBox.classList.remove('hidden');
+        }
+
+        // --- Chart Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Frequency Chart (Bar)
+            const ctxFreq = document.getElementById('frequencyChart').getContext('2d');
+            new Chart(ctxFreq, {
+                type: 'bar',
+                data: {
+                    labels: ['Antiguo Testamento', 'Evangelios (Jesús)', 'Cartas Paulinas'],
+                    datasets: [{
+                        label: 'Menciones de Dios como "Padre" (Aprox.)',
+                        data: [15, 170, 40], // Symbolic data representing theological shift
+                        backgroundColor: [
+                            'rgba(212, 175, 55, 0.5)', // Gold
+                            'rgba(0, 35, 102, 0.8)',   // Royal Blue (Explosion in Gospels)
+                            'rgba(0, 35, 102, 0.5)'    // Royal Blue Light
+                        ],
+                        borderColor: [
+                            'rgba(212, 175, 55, 1)',
+                            'rgba(0, 35, 102, 1)',
+                            'rgba(0, 35, 102, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Frecuencia Relativa'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw + ' menciones significativas';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. Attributes Chart (Radar)
+            const ctxAttr = document.getElementById('attributesChart').getContext('2d');
+            new Chart(ctxAttr, {
+                type: 'radar',
+                data: {
+                    labels: ['Misericordia', 'Justicia', 'Omnipotencia', 'Sabiduría', 'Eternidad', 'Providencia'],
+                    datasets: [{
+                        label: 'Naturaleza Divina',
+                        data: [10, 10, 10, 10, 10, 10], // Perfect balance
+                        fill: true,
+                        backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                        borderColor: '#D4AF37',
+                        pointBackgroundColor: '#002366',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#D4AF37'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.1)' },
+                            grid: { color: 'rgba(0,0,0,0.1)' },
+                            pointLabels: {
+                                font: { size: 12, family: 'Lato' },
+                                color: '#333'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: { display: false } // Hide numbers for abstract concept
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Infinito';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
